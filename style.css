@@ -278,3 +278,13 @@ img.nav-logo { height: 34px !important; width: auto !important; max-width: none 
 /* code blocks and cards sit on the Lab's warm white, not grey */
 #content-area pre, #content-area [class*="code-block"] { background-color: #fffdf8; }
 .dark #content-area pre, .dark #content-area [class*="code-block"] { background-color: #241a14; }
+
+/* the cookie choice (consent.js): the same small card as namuai-lab.com, at the foot of the screen, not a modal */
+.namu-ck { position: fixed; left: 16px; bottom: 16px; z-index: 60; display: grid; gap: 14px; width: min(400px, calc(100vw - 32px)); padding: 18px 18px 16px; border-radius: 20px; background: #fffaf1; color: #15120f; box-shadow: 0 12px 40px rgba(28, 20, 16, .16), inset 0 0 0 1px rgba(21, 18, 15, .08); font-family: "DM Sans", system-ui, sans-serif; }
+.namu-ck p { margin: 0; font-size: 14.5px; line-height: 1.5; }
+.namu-ck a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(21, 18, 15, .3); white-space: nowrap; }
+.namu-ck-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.namu-ck-btn { height: 40px; border: 0; border-radius: 9999px; background: #efe6d8; color: #15120f; font: inherit; font-size: 14.5px; font-weight: 500; cursor: pointer; }
+.namu-ck-btn.ink { background: #15120f; color: #fffaf1; }
+.namu-ck-btn:focus-visible { outline: 2px solid #6b3e1e; outline-offset: 2px; }
+@media (max-width: 480px) { .namu-ck { left: 12px; right: 12px; bottom: 12px; width: auto; } }
