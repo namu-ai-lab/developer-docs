@@ -2,7 +2,8 @@
    29 Nov 2026). Mintlify runs every .js file in this folder on every page, once per visit (its docs: Custom scripts).
    - One Google Analytics stream for every Namu site (namuai-lab.com and its subdomains), in Consent Mode v2: cookieless
      until the visitor accepts; no advertising storage, signals or personalisation. Page views carry the path only.
-   - The card asks once; refusing is as easy as accepting. Visiting any page with #cookies opens it again.
+   - The card asks once and names no tool (the founder, 29 Nov 2026: say what it helps build; the privacy policy names
+     them); refusing is as easy as accepting. Visiting any page with #cookies opens it again.
    - ?analytics=off stops all measuring in this browser, ?analytics=on resumes.
    No heatmaps here: Clarity runs on the Lab's site and contribuer only. */
 (function () {
@@ -21,8 +22,8 @@
 
   var fr = /^\/fr(\/|$)/.test(window.location.pathname);
   var copy = fr
-    ? { text: "Nous utilisons Google Analytics pour comprendre comment la documentation est utilisée. Acceptez-vous ses cookies de mesure ?", more: "En savoir plus", href: "https://www.namuai-lab.com/fr/privacy#cookies", refuse: "Refuser", accept: "Accepter" }
-    : { text: "We use Google Analytics to understand how the docs are used. Do you accept its measurement cookies?", more: "Learn more", href: "https://www.namuai-lab.com/privacy#cookies", refuse: "Refuse", accept: "Accept" };
+    ? { text: "En acceptant les cookies de mesure, vous nous aidez à construire Namu et à rendre cette documentation plus utile pour vous. Nous voyons comment les pages sont utilisées, rien de ce que vous tapez.", more: "En savoir plus", href: "https://www.namuai-lab.com/fr/privacy#cookies", refuse: "Refuser", accept: "Accepter" }
+    : { text: "By accepting measurement cookies, you help us build Namu and make these docs better for you. We see how the pages are used, nothing you type.", more: "Learn more", href: "https://www.namuai-lab.com/privacy#cookies", refuse: "Refuse", accept: "Accept" };
 
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { window.dataLayer.push(arguments); };
