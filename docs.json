@@ -5,8 +5,8 @@
   "description": "Speech recognition, speech synthesis, translation and a voice agent for Hausa, Zarma and French.",
   "favicon": "/assets/logos/namu-favicon-tile.svg",
   "logo": {
-    "light": "/assets/logos/namu-mark-colour.svg",
-    "dark": "/assets/logos/namu-mark-reversed.svg",
+    "light": "/assets/logos/namu-lockup-colour.svg",
+    "dark": "/assets/logos/namu-lockup-reversed.svg",
     "href": "/"
   },
   "colors": {
