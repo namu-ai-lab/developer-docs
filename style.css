@@ -155,8 +155,9 @@
   .namu-video-card:hover .namu-video-thumb { transform: none; }
 }
 
-/* the logo: the brand mark is drawn on a wide canvas, so give it room in the navigation */
-img.nav-logo { height: 34px !important; width: auto !important; max-width: none !important; }
+/* the logo: the logo v2 lockup (the ring, then "namu"), a pure-path SVG cut tight to the artwork. 22 px tall, as on
+   the internal docs, keeps "namu" close to the page title's size and leaves the height of the n clear around it. */
+img.nav-logo { height: 22px !important; width: auto !important; max-width: none !important; }
 
 /* ---------- the frame, after developers.openai.com ----------
    A full-width header, then a grey band holding the section tabs, centred, the current one underlined; a quiet
