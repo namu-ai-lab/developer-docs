@@ -155,8 +155,9 @@
   .namu-video-card:hover .namu-video-thumb { transform: none; }
 }
 
-/* the logo: the brand mark is drawn on a wide canvas, so give it room in the navigation */
-img.nav-logo { height: 34px !important; width: auto !important; max-width: none !important; }
+/* the logo: the Namu ring (logo v2), square and cut tight to the artwork. 28 px keeps the heavy ring level with the
+   36 px search field and buttons; 1 px down puts the ring's centre on the middle of the nav text, the dot hanging below. */
+img.nav-logo { height: 28px !important; width: auto !important; max-width: none !important; top: 1px; }
 
 /* ---------- the frame, after developers.openai.com ----------
    A full-width header, then a grey band holding the section tabs, centred, the current one underlined; a quiet

@@ -3,10 +3,10 @@
   "theme": "mint",
   "name": "Namu API",
   "description": "Speech recognition, speech synthesis, translation and a voice agent for Hausa, Zarma and French.",
-  "favicon": "/assets/logos/namu-favicon.svg",
+  "favicon": "/assets/logos/namu-favicon-tile.svg",
   "logo": {
-    "light": "/assets/logos/namu-icon-on-light.svg",
-    "dark": "/assets/logos/namu-icon-on-dark.svg",
+    "light": "/assets/logos/namu-mark-colour.svg",
+    "dark": "/assets/logos/namu-mark-reversed.svg",
     "href": "/"
   },
   "colors": {
