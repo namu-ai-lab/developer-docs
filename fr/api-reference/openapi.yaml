@@ -324,7 +324,7 @@ components:
     bearerAuth:
       type: http
       scheme: bearer
-      description: "Votre clé secrète : `Authorization: Bearer namu_sk_...`. Créez-en une sur https://www.namuai-lab.com/fr/account/keys."
+      description: "Votre clé secrète : `Authorization: Bearer namu_sk_...`. Créez-en une sur https://platform.namuai-lab.com/fr/account/keys."
 
   headers:
     RequestId:
