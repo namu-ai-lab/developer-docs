@@ -23,6 +23,12 @@ rss: true
   `pip install namu-ai` et `npm install namu-ai` : toute l’API, des réponses typées, une classe d’erreur par statut, les nouvelles tentatives et les délais d’attente intégrés. En open source sous licence Apache 2.0, sur [namu-ai-lab/namu-sdks](https://github.com/namu-ai-lab/namu-sdks).
 </Update>
 
+<Update label="28 novembre 2026" description="Nouveauté · speech-recognition, speech-synthesis, voice-agent">
+  ## Peul, kanouri et tamasheq
+
+  `/v1/transcribe` accepte `language=ff` (peul), `language=kr` (kanouri) et `language=tmh` (tamasheq), et `/v1/speech` les parle. `/v1/converse` accepte le champ `language` et tient la conversation en haoussa, en zarma, en peul, en kanouri ou en tamasheq. `/v1/models` liste les nouvelles langues. Ces trois langues sont moins éprouvées que le haoussa : testez-les avec vos propres phrases et vos auditeurs.
+</Update>
+
 <Update label="7 novembre 2026" description="Nouveauté · speech-recognition · /v1/transcribe">
   ## Reconnaissance vocale en zarma et en français
 

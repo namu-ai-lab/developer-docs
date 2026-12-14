@@ -1,6 +1,6 @@
 ---
 title: "Speech to text"
-description: "Turn recordings and voice notes into text, in Hausa, Zarma or French."
+description: "Turn recordings and voice notes into text, in Hausa, Zarma, Fulfulde, Kanuri, Tamasheq or French."
 icon: "mic"
 ---
 
@@ -13,7 +13,7 @@ import { VideoSlot } from "/snippets/video.jsx";
 `POST /v1/transcribe` takes a recording and returns what was said, as text. People in the Sahel send voice notes far more than they type: transcription lets your app read them, search them, file them or reply to them.
 
 - **Model:** `speech-recognition` (beta)
-- **Languages:** Hausa `ha` (default), Zarma `dje`, French `fr`
+- **Languages:** Hausa `ha` (default), Zarma `dje`, Fulfulde `ff`, Kanuri `kr`, Tamasheq `tmh`, French `fr`
 - **Input:** WAV, MP3, M4A/AAC, OGG/Opus, WebM or FLAC; up to 25 MB and 5 minutes
 - **Counts:** the length of the audio you send
 
@@ -87,7 +87,7 @@ curl "https://api.namuai-lab.com/v1/transcribe?language=dje" \
 </ParamField>
 
 <ParamField body="language" type="string" default="ha">
-  The language spoken: `ha`, `dje` or `fr`. The model does not detect it: send the language you expect.
+  The language spoken: `ha`, `dje`, `ff`, `kr`, `tmh` or `fr`. The model does not detect it: send the language you expect.
 </ParamField>
 
 ## Supported audio
@@ -133,6 +133,7 @@ A file the API cannot read returns `415 unsupported_audio`. More in [audio forma
 
 - 25 MB and 300 seconds per file (`413 payload_too_large`, `413 audio_too_long`).
 - One language per request; no automatic language detection.
+- Fulfulde, Kanuri and Tamasheq are newer and less proven than Hausa: have native speakers check their transcripts before you rely on them.
 - No timestamps or speaker labels yet.
 
 ## Related

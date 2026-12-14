@@ -9,7 +9,7 @@ Each endpoint has one model behind it, named after its task. You never pick a mo
 <div className="namu-grid not-prose">
   <a className="namu-tile" href="/capabilities/speech-to-text">
     <span className="namu-tile-top"><span className="namu-tile-name">speech-recognition</span><span className="namu-status">Beta</span></span>
-    <span className="namu-tile-text">Writes down what was said. Hausa, Zarma and French.</span>
+    <span className="namu-tile-text">Writes down what was said. Hausa, Zarma, Fulfulde, Kanuri, Tamasheq and French.</span>
     <code>POST /v1/transcribe · scope transcribe</code>
   </a>
   <a className="namu-tile" href="/capabilities/text-to-speech">
@@ -31,16 +31,18 @@ Each endpoint has one model behind it, named after its task. You never pick a mo
 
 ## Languages by model
 
-| Model | Hausa `ha` | Zarma `dje` | French `fr` |
-| --- | :---: | :---: | :---: |
-| `speech-recognition` | ✓ | ✓ | ✓ |
-| `speech-synthesis` | ✓ | ✓ | ✓ |
-| `translation` | ✓ | | ✓ |
-| `voice-agent` | ✓ | ✓ | |
+| Model | Languages |
+| --- | --- |
+| `speech-recognition` | Hausa `ha`, Zarma `dje`, Fulfulde `ff`, Kanuri `kr`, Tamasheq `tmh`, French `fr` |
+| `speech-synthesis` | Hausa `ha`, Zarma `dje`, Fulfulde `ff`, Kanuri `kr`, Tamasheq `tmh`, French `fr` |
+| `translation` | Hausa `ha` ⇄ French `fr` |
+| `voice-agent` | Hausa `ha`, Zarma `dje`, Fulfulde `ff`, Kanuri `kr`, Tamasheq `tmh` |
 
 Translation works between Hausa and French only, in both directions. Zarma translation is not in the API yet.
 
-`speech-synthesis` also speaks Fulfulde `ff`, Kanuri `kr` and Tamasheq `tmh`, and `voice-agent` answers in them too. The voices of each language are on [voices and languages](/voices-and-languages).
+Fulfulde, Kanuri and Tamasheq arrived on 28 November 2026 and are less proven than Hausa: test them with your own sentences and listeners before you rely on them.
+
+The voices of each language are on [voices and languages](/voices-and-languages).
 
 ## What the status means
 

@@ -9,7 +9,7 @@ Derrière chaque point d’accès se trouve un modèle, nommé d’après sa tâ
 <div className="namu-grid not-prose">
   <a className="namu-tile" href="/fr/capabilities/speech-to-text">
     <span className="namu-tile-top"><span className="namu-tile-name">speech-recognition</span><span className="namu-status">Bêta</span></span>
-    <span className="namu-tile-text">Transcrit ce qui a été dit. Haoussa, zarma et français.</span>
+    <span className="namu-tile-text">Transcrit ce qui a été dit. Haoussa, zarma, peul, kanouri, tamasheq et français.</span>
     <code>POST /v1/transcribe · permission transcribe</code>
   </a>
   <a className="namu-tile" href="/fr/capabilities/text-to-speech">
@@ -31,16 +31,18 @@ Derrière chaque point d’accès se trouve un modèle, nommé d’après sa tâ
 
 ## Langues par modèle
 
-| Modèle | Haoussa `ha` | Zarma `dje` | Français `fr` |
-| --- | :---: | :---: | :---: |
-| `speech-recognition` | ✓ | ✓ | ✓ |
-| `speech-synthesis` | ✓ | ✓ | ✓ |
-| `translation` | ✓ | | ✓ |
-| `voice-agent` | ✓ | ✓ | |
+| Modèle | Langues |
+| --- | --- |
+| `speech-recognition` | haoussa `ha`, zarma `dje`, peul `ff`, kanouri `kr`, tamasheq `tmh`, français `fr` |
+| `speech-synthesis` | haoussa `ha`, zarma `dje`, peul `ff`, kanouri `kr`, tamasheq `tmh`, français `fr` |
+| `translation` | haoussa `ha` ⇄ français `fr` |
+| `voice-agent` | haoussa `ha`, zarma `dje`, peul `ff`, kanouri `kr`, tamasheq `tmh` |
 
 La traduction fonctionne uniquement entre le haoussa et le français, dans les deux sens. La traduction du zarma n’est pas encore dans l’API.
 
-`speech-synthesis` parle aussi le peul `ff`, le kanouri `kr` et le tamasheq `tmh`, et `voice-agent` y répond aussi. Les voix de chaque langue sont sur la page [Voix et langues](/fr/voices-and-languages).
+Le peul, le kanouri et le tamasheq sont arrivés le 28 novembre 2026 et sont moins éprouvés que le haoussa. Testez-les avec vos propres phrases et vos auditeurs avant de vous y fier.
+
+Les voix de chaque langue sont sur la page [Voix et langues](/fr/voices-and-languages).
 
 ## Ce que signifie le statut
 

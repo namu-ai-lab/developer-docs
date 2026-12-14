@@ -1,6 +1,6 @@
 ---
 title: "Transcription"
-description: "Transformez des enregistrements et des notes vocales en texte, en haoussa, en zarma ou en français."
+description: "Transformez des enregistrements et des notes vocales en texte, en haoussa, en zarma, en peul, en kanouri, en tamasheq ou en français."
 icon: "mic"
 ---
 
@@ -13,7 +13,7 @@ import { VideoSlot } from "/snippets/video.jsx";
 `POST /v1/transcribe` reçoit un enregistrement et renvoie ce qui a été dit, sous forme de texte. Au Sahel, on envoie bien plus de notes vocales qu’on ne tape de messages : la transcription permet à votre application de les lire, de les rechercher, de les classer ou d’y répondre.
 
 - **Modèle :** `speech-recognition` (bêta)
-- **Langues :** haoussa `ha` (par défaut), zarma `dje`, français `fr`
+- **Langues :** haoussa `ha` (par défaut), zarma `dje`, peul `ff`, kanouri `kr`, tamasheq `tmh`, français `fr`
 - **Entrée :** WAV, MP3, M4A/AAC, OGG/Opus, WebM ou FLAC ; jusqu’à 25 Mo et 5 minutes
 - **Ce qui est compté :** la durée de l’audio que vous envoyez
 
@@ -87,7 +87,7 @@ curl "https://api.namuai-lab.com/v1/transcribe?language=dje" \
 </ParamField>
 
 <ParamField body="language" type="string" default="ha">
-  La langue parlée : `ha`, `dje` ou `fr`. Le modèle ne la détecte pas : envoyez la langue que vous attendez.
+  La langue parlée : `ha`, `dje`, `ff`, `kr`, `tmh` ou `fr`. Le modèle ne la détecte pas : envoyez la langue que vous attendez.
 </ParamField>
 
 ## Audio pris en charge
@@ -133,6 +133,7 @@ Un fichier que l’API ne sait pas lire renvoie `415 unsupported_audio`. Plus de
 
 - 25 Mo et 300 secondes par fichier (`413 payload_too_large`, `413 audio_too_long`).
 - Une langue par requête ; pas de détection automatique de la langue.
+- Le peul, le kanouri et le tamasheq sont plus récents et moins éprouvés que le haoussa : faites relire leurs transcriptions par des locuteurs natifs avant de vous y fier.
 - Pas encore d’horodatage ni d’identification des locuteurs.
 
 ## Voir aussi
