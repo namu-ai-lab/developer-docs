@@ -25,6 +25,8 @@ The default voice is `female-1` in every language, and `male-1` in French. Send 
 
 These are the numbers Namu's own apps show: « Féminine 1 » is `female-1`, « Masculine 2 » is `male-2`.
 
+Every voice is used with its speaker's consent. The API does not offer voice cloning, and a voice whose consent could not be confirmed was withdrawn: a request that names it gets `400 unknown_voice`, never another voice in its place.
+
 ## How to choose a voice
 
 - **Send `language` and `voice`.** `language` defaults to `ha`. Without `voice`, the language's default speaks: `female-1`, or `male-1` in French.

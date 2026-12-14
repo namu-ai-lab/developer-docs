@@ -25,6 +25,8 @@ La voix par défaut est `female-1` dans chaque langue, et `male-1` en français.
 
 Ce sont les numéros qu’affichent les applications de Namu : « Féminine 1 » correspond à `female-1`, « Masculine 2 » à `male-2`.
 
+Chaque voix est utilisée avec le consentement de la personne dont c’est la voix. L’API ne propose pas de clonage de voix, et une voix dont le consentement n’a pas pu être confirmé a été retirée : une requête qui la nomme reçoit `400 unknown_voice`, jamais une autre voix à sa place.
+
 ## Choisir une voix
 
 - **Envoyez `language` et `voice`.** Sans `language`, l’API parle haoussa (`ha`). Sans `voice`, c’est la voix par défaut de la langue qui parle : `female-1`, ou `male-1` en français.
