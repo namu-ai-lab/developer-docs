@@ -39,7 +39,7 @@
     }
   },
   "banner": {
-    "content": "The Namu API is in beta: every account gets **30 free minutes of audio a month**. [Get a key →](https://www.namuai-lab.com/account/keys)",
+    "content": "The Namu API is in beta: every account gets **30 free minutes of audio a month**. [Get a key →](https://platform.namuai-lab.com/account/keys)",
     "dismissible": true
   },
   "navbar": {
@@ -52,7 +52,7 @@
     "primary": {
       "type": "button",
       "label": "API dashboard",
-      "href": "https://www.namuai-lab.com/account"
+      "href": "https://platform.namuai-lab.com/account"
     }
   },
   "contextual": {
@@ -285,7 +285,7 @@
       {
         "language": "fr",
         "banner": {
-          "content": "L’API Namu est en bêta : chaque compte reçoit **30 minutes d’audio gratuites par mois**. [Obtenir une clé →](https://www.namuai-lab.com/fr/account/keys)",
+          "content": "L’API Namu est en bêta : chaque compte reçoit **30 minutes d’audio gratuites par mois**. [Obtenir une clé →](https://platform.namuai-lab.com/fr/account/keys)",
           "dismissible": true
         },
         "navbar": {
@@ -298,7 +298,7 @@
           "primary": {
             "type": "button",
             "label": "Console de l’API",
-            "href": "https://www.namuai-lab.com/fr/account"
+            "href": "https://platform.namuai-lab.com/fr/account"
           }
         },
         "tabs": [

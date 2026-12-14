@@ -23,7 +23,7 @@ La consommation est comptée en **secondes d’audio**, la même unité pour tou
 
 **Une requête qui échoue ne compte rien.** Le quota est vérifié avant chaque requête : la dernière requête d’un mois peut donc vous faire dépasser un peu le quota.
 
-Voyez où vous en êtes dans la [console](https://www.namuai-lab.com/fr/account/usage), ou dans le code avec [`GET /v1/usage`](/fr/api-reference/account/get-usage) :
+Voyez où vous en êtes dans la [console](https://platform.namuai-lab.com/fr/account/usage), ou dans le code avec [`GET /v1/usage`](/fr/api-reference/account/get-usage) :
 
 ```json
 { "month_audio_seconds_used": 312.4, "month_audio_seconds_limit": 1800.0 }
