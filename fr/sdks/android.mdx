@@ -43,7 +43,8 @@ def transcribe():
 @app.post("/api/speak")
 def speak():
     try:
-        audio = namu.speech(request.json["text"], voice=request.json.get("voice", "nadia"), format="mp3")
+        audio = namu.speech(request.json["text"], language=request.json.get("language", "ha"),
+                            voice=request.json.get("voice", "female-1"), format="mp3")
     except NamuError as e:
         return {"error": e.type}, e.status
     return Response(audio, mimetype="audio/mpeg")
@@ -126,7 +127,7 @@ class VoiceApi(private val baseUrl: String, private val token: String) {
     }
 
     suspend fun speak(text: String, into: File): File = withContext(Dispatchers.IO) {
-        val body = JSONObject(mapOf("text" to text, "voice" to "nadia")).toString()
+        val body = JSONObject(mapOf("text" to text, "language" to "ha", "voice" to "female-1")).toString()
             .toRequestBody("application/json".toMediaType())
         val request = Request.Builder().url("$baseUrl/api/speak")
             .header("Authorization", "Bearer $token").post(body).build()

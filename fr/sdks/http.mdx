@@ -18,7 +18,7 @@ L’API n’a besoin de rien d’autre que HTTPS. Trois choses à savoir :
   curl https://api.namuai-lab.com/v1/speech \
     -H "Authorization: Bearer $NAMU_API_KEY" \
     -H "Content-Type: application/json" \
-    -d '{"text": "Sannu da zuwa!", "voice": "nadia", "format": "opus"}' \
+    -d '{"text": "Sannu da zuwa!", "language": "ha", "voice": "female-1", "format": "opus"}' \
     -o welcome.ogg
   ```
 
@@ -80,7 +80,7 @@ curl_setopt_array($ch, [
         "Authorization: Bearer " . getenv("NAMU_API_KEY"),
         "Content-Type: application/json",
     ],
-    CURLOPT_POSTFIELDS => json_encode(["text" => "Sannu da zuwa!", "voice" => "nadia", "format" => "mp3"]),
+    CURLOPT_POSTFIELDS => json_encode(["text" => "Sannu da zuwa!", "language" => "ha", "voice" => "female-1", "format" => "mp3"]),
 ]);
 $audio = curl_exec($ch);
 $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);

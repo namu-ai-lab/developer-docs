@@ -5,6 +5,18 @@ icon: "history"
 rss: true
 ---
 
+<Update label="14 December 2026" description="Change · speech-synthesis, voice-agent · /v1/voices, /v1/speech, /v1/converse">
+  ## Voices by language and number
+
+  Voices are now chosen by language and number (`female-1`, `male-2`). Voice ids from before keep working.
+
+  - 34 voices in six languages: Hausa, Zarma, Fulfulde, Kanuri, Tamasheq and French. See [voices and languages](/voices-and-languages).
+  - A number means something only with its language: `female-1` in Hausa and `female-1` in Zarma are two different voices. Send `language` with `voice`.
+  - A request that names no voice now speaks with its language's `female-1` (`male-1` in French).
+  - `GET /v1/voices` lists one entry per language and number, with `gender`, `default` and `emotions`, and takes `?language=ha` to list one language.
+  - `/v1/converse` takes the voice in a new `voice` field, a number in the turn's `language`, and returns it in `voice`. The older field keeps working.
+</Update>
+
 <Update label="November 2026" description="Feature · SDKs">
   ## Official Python and JavaScript libraries
 
@@ -26,9 +38,9 @@ rss: true
 </Update>
 
 <Update label="1 November 2026" description="Feature · speech-synthesis · /v1/speech">
-  ## Zarma speech, and the voice `mouhamad`
+  ## Zarma speech
 
-  `/v1/speech` speaks Zarma (`"language": "dje"`) with the new voice `mouhamad`, who also speaks Hausa. The French voice `fr` is back.
+  `/v1/speech` speaks Zarma (`"language": "dje"`) with a new male voice, which also speaks Hausa. The French voice is back.
 </Update>
 
 <Update label="1 November 2026" description="Change · /v1">
@@ -45,9 +57,9 @@ rss: true
 </Update>
 
 <Update label="31 October 2026" description="Removed · /v1/speech, /v1/converse">
-  ## The voice `salim` is withdrawn
+  ## A voice is withdrawn
 
-  We could not confirm the consent of the person behind the voice `salim`, so it was removed. Requests that name it return `400 unknown_voice` (or `unknown_persona`); nothing falls back to another voice.
+  We could not confirm the consent of the person behind one voice, so it was removed. Requests that name it return a `400` error; nothing falls back to another voice.
 </Update>
 
 <Update label="19 October 2026" description="Launch · /v1">

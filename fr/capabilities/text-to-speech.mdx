@@ -1,6 +1,6 @@
 ---
 title: "Synthèse vocale"
-description: "Transformez un texte en parole naturelle en haoussa, en zarma ou en français, avec une voix à laquelle vos auditeurs feront confiance."
+description: "Transformez un texte en parole naturelle en haoussa, en zarma, en peul, en kanouri, en tamasheq ou en français, avec une voix à laquelle vos auditeurs feront confiance."
 icon: "audio-lines"
 ---
 
@@ -14,7 +14,8 @@ import { VoiceGallery } from "/snippets/voices.jsx";
 `POST /v1/speech` reçoit jusqu’à 2 000 caractères de texte et renvoie l’audio, dit par la voix de votre choix. Utilisez-le pour lire des messages aux personnes qui préfèrent écouter plutôt que lire : rappels de santé, conseils agricoles, leçons d’école, annonces, réponse dans une application de messagerie.
 
 - **Modèle :** `speech-synthesis` (bêta)
-- **Langues :** haoussa `ha`, zarma `dje`, français `fr`
+- **Langues :** haoussa `ha`, zarma `dje`, peul `ff`, kanouri `kr`, tamasheq `tmh`, français `fr`
+- **Voix :** 34, choisies par langue et par numéro, par exemple `"language": "ha", "voice": "female-1"`
 - **Sortie :** WAV (par défaut), MP3, Ogg Opus, ou JSON avec l’audio en base64
 - **Ce qui est compté :** la durée de l’audio renvoyé
 
@@ -25,7 +26,7 @@ import { VoiceGallery } from "/snippets/voices.jsx";
   curl https://api.namuai-lab.com/v1/speech \
     -H "Authorization: Bearer $NAMU_API_KEY" \
     -H "Content-Type: application/json" \
-    -d '{"text": "Damina ta kama. Lokaci ya yi da manoma su fara shuka gero da dawa.", "voice": "nadia", "format": "mp3"}' \
+    -d '{"text": "Damina ta kama. Lokaci ya yi da manoma su fara shuka gero da dawa.", "language": "ha", "voice": "female-1", "format": "mp3"}' \
     -o farming.mp3
   ```
 
@@ -38,7 +39,8 @@ import { VoiceGallery } from "/snippets/voices.jsx";
       headers={"Authorization": f"Bearer {os.environ['NAMU_API_KEY']}"},
       json={
           "text": "Damina ta kama. Lokaci ya yi da manoma su fara shuka gero da dawa.",
-          "voice": "nadia",
+          "language": "ha",
+          "voice": "female-1",
           "format": "mp3",
       },
       timeout=120,
@@ -56,7 +58,8 @@ import { VoiceGallery } from "/snippets/voices.jsx";
     },
     body: JSON.stringify({
       text: "Damina ta kama. Lokaci ya yi da manoma su fara shuka gero da dawa.",
-      voice: "nadia",
+      language: "ha",
+      voice: "female-1",
       format: "mp3",
     }),
   });
@@ -72,12 +75,16 @@ import { VoiceGallery } from "/snippets/voices.jsx";
   Le texte à dire, jusqu’à 2 000 caractères. Écrivez-le comme vous voulez qu’il soit entendu : développez les abréviations que vos auditeurs ne prononceraient pas.
 </ParamField>
 
-<ParamField body="voice" type="string" default="nadia">
-  `nadia` (ou son alias `warm`), `mouhamad` ou `fr`. Voir les [voix](/fr/voices-and-languages).
+<ParamField body="language" type="string" default="ha">
+  `ha`, `dje`, `ff`, `kr`, `tmh` ou `fr` : la langue du texte, et la langue dans laquelle vous choisissez la voix.
 </ParamField>
 
-<ParamField body="language" type="string">
-  `ha`, `dje` ou `fr`. Par défaut, la première langue de la voix ; ce doit être une langue que la voix parle.
+<ParamField body="voice" type="string" default="female-1">
+  Un numéro dans cette langue, par exemple `female-2` ou `male-1`. Sans lui, c’est la voix par défaut de la langue qui parle : `female-1`, ou `male-1` en français. Un numéro n’a de sens qu’avec sa langue : `female-1` en haoussa et en zarma sont deux voix différentes. Voir les [voix](/fr/voices-and-languages).
+</ParamField>
+
+<ParamField body="emotion" type="string" default="neutral">
+  L’une des émotions (`emotions`) de la voix dans cette langue, telles que `GET /v1/voices` les donne. Aujourd’hui, chaque voix a `neutral`.
 </ParamField>
 
 <ParamField body="format" type="string" default="wav">
@@ -87,6 +94,8 @@ import { VoiceGallery } from "/snippets/voices.jsx";
 ## Voix
 
 <VoiceGallery lang="fr" />
+
+Chaque langue a ses propres numéros. La liste complète, et le fonctionnement des numéros, sont sur la page [Voix et langues](/fr/voices-and-languages).
 
 ## Formats de sortie
 
@@ -104,8 +113,9 @@ Avec `json`, la réponse ressemble à ceci :
 ```json
 {
   "model": "speech-synthesis",
-  "voice": "nadia",
+  "voice": "female-1",
   "language": "ha",
+  "emotion": "neutral",
   "audio_seconds": 4.2,
   "audio": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAwF0AAIC7AAACABAAZGF0YQAAAAA...",
   "sample_rate": 24000

@@ -1,6 +1,6 @@
 ---
 title: "Voice agent"
-description: "A spoken conversation in Hausa: send what someone said, get back the reply as text and as speech."
+description: "A spoken conversation in Hausa, Zarma, Fulfulde, Kanuri or Tamasheq: send what someone said, get back the reply as text and as speech."
 icon: "message-circle"
 tag: "RESEARCH"
 ---
@@ -15,11 +15,11 @@ import { VideoSlot } from "/snippets/video.jsx";
 
 ## Overview
 
-`POST /v1/converse` runs one turn of a conversation. You send what the person said; the API returns what it heard, a reply written in Hausa, and the reply spoken by Nadia. Play the audio, record the next thing the person says, and send it again.
+`POST /v1/converse` runs one turn of a conversation. You send what the person said and the language they speak; the API returns what it heard and a reply in that language, as text and spoken in the voice you chose. Play the audio, record the next thing the person says, and send it again.
 
 - **Model:** `voice-agent` (research)
-- **Language:** Hausa
-- **Persona:** `nadia`
+- **Languages:** Hausa `ha` (default), Zarma `dje`, Fulfulde `ff`, Kanuri `kr`, Tamasheq `tmh`
+- **Voice:** any number of that language, such as `female-1` (the default) or `male-2`. See [voices](/voices-and-languages).
 - **Counts:** the audio you send plus the spoken reply
 
 Namu keeps no conversation, only metadata about each call (duration, status, timing).
@@ -35,6 +35,8 @@ New keys do not include the `converse` scope. When you create a key in the [cons
   curl https://api.namuai-lab.com/v1/converse \
     -H "Authorization: Bearer $NAMU_API_KEY" \
     -F file=@hello.ogg \
+    -F language=ha \
+    -F voice=female-1 \
     -F session_id=demo-42
   ```
 
@@ -48,7 +50,7 @@ New keys do not include the `converse` scope. When you create a key in the [cons
           "https://api.namuai-lab.com/v1/converse",
           headers={"Authorization": f"Bearer {os.environ['NAMU_API_KEY']}"},
           files={"file": audio},
-          data={"session_id": "demo-42"},
+          data={"language": "ha", "voice": "female-1", "session_id": "demo-42"},
           timeout=300,
       ).json()
 
@@ -60,6 +62,8 @@ New keys do not include the `converse` scope. When you create a key in the [cons
   ```javascript JavaScript
   const form = new FormData();
   form.append("file", new Blob([await readFile("hello.ogg")]), "hello.ogg");
+  form.append("language", "ha");
+  form.append("voice", "female-1");
   form.append("session_id", "demo-42");
 
   const turn = await fetch("https://api.namuai-lab.com/v1/converse", {
@@ -75,7 +79,9 @@ New keys do not include the `converse` scope. When you create a key in the [cons
 ```json Response
 {
   "model": "voice-agent",
-  "persona": "nadia",
+  "voice": "female-1",
+  "persona": "female-1",
+  "language": "ha",
   "session_id": "demo-42",
   "heard": "sannu yaya kike",
   "reply": "Lafiya lau, na gode. Me zan iya taimaka maka da shi?",
@@ -91,19 +97,29 @@ New keys do not include the `converse` scope. When you create a key in the [cons
   What the person said. Any format [speech to text](/capabilities/speech-to-text#supported-audio) accepts.
 </ParamField>
 
-<ParamField body="persona" type="string" default="nadia">
-  Who answers. `nadia` is the only persona.
+<ParamField body="language" type="string" default="ha">
+  The language the person speaks, and the language of the reply: `ha`, `dje`, `ff`, `kr` or `tmh`.
+</ParamField>
+
+<ParamField body="voice" type="string" default="female-1">
+  The voice that answers: a number in that language, such as `female-1` or `male-2`. Without it, the language's `female-1` answers. A number the language does not have returns `400 unknown_voice`.
+</ParamField>
+
+<ParamField body="persona" type="string" deprecated>
+  Deprecated: use `voice`. The older name of the same field, still accepted, and it takes a number too. When a request sends both, `voice` wins. Errors about this field use `unknown_persona`.
 </ParamField>
 
 <ParamField body="session_id" type="string">
   Your own id for the conversation, up to 100 characters. It comes back in the answer so you can match turns; the API never stores it.
 </ParamField>
 
+In the answer, `voice` is the voice that answered and `language` the language of the turn. `persona` repeats `voice`, for older clients.
+
 ## What it does not do yet
 
 - **No memory between turns.** Each request stands alone; the API does not keep the conversation.
 - **No streaming.** The reply arrives once it is ready, as a whole file.
-- **Hausa only.**
+- **Not in French.** `language=fr` returns `400 unsupported_language`.
 
 If no speech is found in the recording, the answer is `422 nothing_heard`: ask the person to speak again.
 

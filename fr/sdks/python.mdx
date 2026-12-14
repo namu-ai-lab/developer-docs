@@ -28,7 +28,7 @@ from namu import Namu
 client = Namu()  # lit NAMU_API_KEY
 
 # Synthèse vocale
-audio = client.speech("Sannu da zuwa! Muna farin cikin jin muryarku.", voice="nadia", format="mp3")
+audio = client.speech("Sannu da zuwa! Muna farin cikin jin muryarku.", language="ha", voice="female-1", format="mp3")
 open("welcome.mp3", "wb").write(audio)
 
 # Transcription
@@ -41,11 +41,12 @@ print(result["text"])
 <AccordionGroup>
   <Accordion title="Synthèse vocale" icon="audio-lines" defaultOpen>
     ```python
-    # Zarma, avec Mouhamad, en petit fichier Opus pour les données mobiles
-    audio = client.speech("Fofo! Mate ni go?", voice="mouhamad", language="dje", format="opus")
+    # Zarma, voix masculine 2, en petit fichier Opus pour les données mobiles
+    audio = client.speech("Fofo! Mate ni go?", language="dje", voice="male-2", format="opus")
     open("hello.ogg", "wb").write(audio)
     ```
     `format` vaut `wav` (par défaut), `mp3` ou `opus`. Voir [la synthèse vocale](/fr/capabilities/text-to-speech).
+    Une voix, c’est une langue et un numéro : `female-1` en haoussa et `female-1` en zarma sont deux voix différentes. Voir les [voix](/fr/voices-and-languages).
   </Accordion>
 
   <Accordion title="Transcription" icon="mic">
@@ -72,17 +73,18 @@ print(result["text"])
   <Accordion title="Agent vocal (recherche)" icon="message-circle">
     ```python
     import base64
-    turn = client.converse("hello.ogg", session_id="demo-42")
+    turn = client.converse("hello.ogg", language="ha", voice="female-1", session_id="demo-42")
     print(turn["heard"], "→", turn["reply"])
     open("reply.wav", "wb").write(base64.b64decode(turn["audio"]))
     ```
-    La clé doit avoir la permission `converse`.
+    La clé doit avoir la permission `converse`. `voice` est un numéro dans la langue `language`.
   </Accordion>
 
   <Accordion title="Consommation, voix et modèles" icon="gauge">
     ```python
     print(client.usage())   # {'month_audio_seconds_used': 312.4, 'month_audio_seconds_limit': 1800.0}
-    print([v["id"] for v in client.voices()])   # ['nadia', 'warm', 'fr', 'mouhamad']
+    print([v["id"] for v in client.voices() if v["language"] == "ha"])
+    # ['female-1', 'female-2', 'female-3', 'male-1', 'male-2', 'male-3', 'male-4', 'male-5']
     print([m["id"] for m in client.models()])
     ```
   </Accordion>
@@ -96,7 +98,7 @@ Chaque erreur est une `NamuError` ; les erreurs auxquelles l’API a répondu 
 from namu import Namu, NamuError, QuotaExceededError, BadRequestError, APIConnectionError
 
 try:
-    audio = client.speech(text, voice="nadia")
+    audio = client.speech(text, language="ha", voice="female-1")
 except QuotaExceededError:
     ...  # le quota de ce mois est épuisé
 except BadRequestError as e:
@@ -143,7 +145,7 @@ def speak():
     # vérifiez ici votre propre utilisateur avant de consommer votre quota
     text = request.json["text"]
     try:
-        audio = client.speech(text, voice="nadia", format="mp3")
+        audio = client.speech(text, language="ha", voice="female-1", format="mp3")
     except NamuError as e:
         return {"error": e.type}, e.status
     return Response(audio, mimetype="audio/mpeg")

@@ -14,7 +14,7 @@ Derrière chaque point d’accès se trouve un modèle, nommé d’après sa tâ
   </a>
   <a className="namu-tile" href="/fr/capabilities/text-to-speech">
     <span className="namu-tile-top"><span className="namu-tile-name">speech-synthesis</span><span className="namu-status">Bêta</span></span>
-    <span className="namu-tile-text">Lit un texte à voix haute avec la voix choisie. Haoussa, zarma et français.</span>
+    <span className="namu-tile-text">Lit un texte à voix haute avec la voix choisie. Haoussa, zarma, peul, kanouri, tamasheq et français.</span>
     <code>POST /v1/speech · permission speech</code>
   </a>
   <a className="namu-tile" href="/fr/capabilities/translation">
@@ -24,7 +24,7 @@ Derrière chaque point d’accès se trouve un modèle, nommé d’après sa tâ
   </a>
   <a className="namu-tile" href="/fr/capabilities/voice-agent">
     <span className="namu-tile-top"><span className="namu-tile-name">voice-agent</span><span className="namu-status namu-status--research">Recherche</span></span>
-    <span className="namu-tile-text">Tient une conversation orale en haoussa.</span>
+    <span className="namu-tile-text">Tient une conversation orale en haoussa, en zarma, en peul, en kanouri ou en tamasheq.</span>
     <code>POST /v1/converse · permission converse</code>
   </a>
 </div>
@@ -36,9 +36,11 @@ Derrière chaque point d’accès se trouve un modèle, nommé d’après sa tâ
 | `speech-recognition` | ✓ | ✓ | ✓ |
 | `speech-synthesis` | ✓ | ✓ | ✓ |
 | `translation` | ✓ | | ✓ |
-| `voice-agent` | ✓ | | |
+| `voice-agent` | ✓ | ✓ | |
 
 La traduction fonctionne uniquement entre le haoussa et le français, dans les deux sens. La traduction du zarma n’est pas encore dans l’API.
+
+`speech-synthesis` parle aussi le peul `ff`, le kanouri `kr` et le tamasheq `tmh`, et `voice-agent` y répond aussi. Les voix de chaque langue sont sur la page [Voix et langues](/fr/voices-and-languages).
 
 ## Ce que signifie le statut
 

@@ -36,14 +36,14 @@ The Namu API is a plain HTTPS API: every request is a `POST` or a `GET` to `http
   </Step>
 
   <Step title="Make your first request">
-    Ask Nadia to say *"Sannu da zuwa! Muna farin cikin jin muryarku."* (Welcome! We are glad to hear your voice.)
+    Ask the API to say *"Sannu da zuwa! Muna farin cikin jin muryarku."* (Welcome! We are glad to hear your voice.) in Hausa, with the voice `female-1`.
 
     <CodeGroup>
       ```bash curl
       curl https://api.namuai-lab.com/v1/speech \
         -H "Authorization: Bearer $NAMU_API_KEY" \
         -H "Content-Type: application/json" \
-        -d '{"text": "Sannu da zuwa! Muna farin cikin jin muryarku.", "voice": "nadia"}' \
+        -d '{"text": "Sannu da zuwa! Muna farin cikin jin muryarku.", "language": "ha", "voice": "female-1"}' \
         -o welcome.wav
       ```
 
@@ -54,7 +54,7 @@ The Namu API is a plain HTTPS API: every request is a `POST` or a `GET` to `http
       response = requests.post(
           "https://api.namuai-lab.com/v1/speech",
           headers={"Authorization": f"Bearer {os.environ['NAMU_API_KEY']}"},
-          json={"text": "Sannu da zuwa! Muna farin cikin jin muryarku.", "voice": "nadia"},
+          json={"text": "Sannu da zuwa! Muna farin cikin jin muryarku.", "language": "ha", "voice": "female-1"},
           timeout=120,
       )
       response.raise_for_status()
@@ -73,7 +73,7 @@ The Namu API is a plain HTTPS API: every request is a `POST` or a `GET` to `http
           Authorization: `Bearer ${process.env.NAMU_API_KEY}`,
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ text: "Sannu da zuwa! Muna farin cikin jin muryarku.", voice: "nadia" }),
+        body: JSON.stringify({ text: "Sannu da zuwa! Muna farin cikin jin muryarku.", language: "ha", voice: "female-1" }),
       });
       if (!response.ok) throw new Error((await response.json()).error.message);
 
@@ -145,7 +145,7 @@ Send the file you just made back to the API and read what it heard:
 
 <CardGroup cols={2}>
   <Card title="Choose a voice" icon="audio-lines" href="/voices-and-languages">
-    Nadia in Hausa, Mouhamad in Zarma and Hausa, and the French voice.
+    34 voices in Hausa, Zarma, Fulfulde, Kanuri, Tamasheq and French, chosen by language and number.
   </Card>
   <Card title="Translate" icon="languages" href="/capabilities/translation">
     Hausa to French and back, from text or from speech.

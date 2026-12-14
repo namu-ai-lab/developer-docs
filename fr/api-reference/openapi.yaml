@@ -4,7 +4,7 @@ info:
   version: "1.0.0"
   description: >-
     Reconnaissance vocale, synthèse vocale, traduction et un agent vocal pour le haoussa, le zarma et le français.
-    Décrit l’API telle qu’elle se comporte le 8 novembre 2026.
+    Décrit l’API telle qu’elle se comporte le 14 décembre 2026.
   contact:
     name: Namu AI Lab
     email: contact@namuai.org
@@ -22,7 +22,7 @@ tags:
   - name: Translation
     description: Haoussa et français, à partir d’un texte ou de la parole.
   - name: Voice agent
-    description: Une conversation parlée en haoussa. En recherche.
+    description: Une conversation parlée en haoussa, en zarma, en peul, en kanouri ou en tamasheq. En recherche.
   - name: Models and voices
     description: Ce que propose l’API. Aucune clé nécessaire.
   - name: Account
@@ -35,8 +35,10 @@ paths:
       operationId: createSpeech
       summary: Créer une synthèse vocale
       description: >-
-        Transforme un texte en haoussa, en zarma ou en français en audio parlé. La durée de l’audio renvoyé est
-        décomptée de votre quota mensuel. Nécessite la permission `speech`.
+        Transforme un texte en haoussa, en zarma, en peul, en kanouri, en tamasheq ou en français en audio parlé.
+        Choisissez la voix avec `language` et un numéro dans cette langue (`voice`) : `female-1` en haoussa et
+        `female-1` en zarma sont deux voix différentes. La durée de l’audio renvoyé est décomptée de votre quota
+        mensuel. Nécessite la permission `speech`.
       requestBody:
         required: true
         content:
@@ -44,11 +46,11 @@ paths:
             schema: { $ref: "#/components/schemas/SpeechRequest" }
             examples:
               hausa:
-                summary: Haoussa, Nadia
-                value: { text: "Sannu da zuwa! Muna farin cikin jin muryarku.", voice: nadia }
+                summary: Haoussa, voix féminine 1
+                value: { text: "Sannu da zuwa! Muna farin cikin jin muryarku.", language: ha, voice: female-1 }
               zarma:
-                summary: Zarma, Mouhamad, petit fichier Opus
-                value: { text: "Fofo! Mate ni go?", voice: mouhamad, language: dje, format: opus }
+                summary: Zarma, voix masculine 2, petit fichier Opus
+                value: { text: "Fofo! Mate ni go?", language: dje, voice: male-2, format: opus }
       responses:
         "200":
           description: >-
@@ -130,7 +132,8 @@ paths:
       description: >-
         Traduit entre le haoussa et le français, dans les deux sens. Envoyez du JSON pour traduire un texte, ou de
         l’audio (champ multipart `file`, ou corps brut) pour traduire de la parole. Ajoutez `include_audio` pour
-        recevoir aussi la traduction parlée. Un texte compte son nombre de caractères divisé par 15, en secondes ;
+        recevoir aussi la traduction parlée, dite par la voix par défaut de la langue cible (`female-1` en haoussa,
+        `male-1` en français). Un texte compte son nombre de caractères divisé par 15, en secondes ;
         la parole compte l’audio envoyé. Nécessite la permission `translate`.
       parameters:
         - name: include_audio
@@ -194,8 +197,8 @@ paths:
       operationId: createConversationTurn
       summary: Converser
       description: >-
-        Un tour d’une conversation parlée en haoussa : envoyez ce que la personne a dit, recevez ce qui a été
-        entendu, la réponse en texte et la réponse parlée. En recherche. Les nouvelles clés n’incluent pas la permission
+        Un tour de conversation parlée : envoyez ce que la personne a dit et la langue qu’elle parle, recevez ce
+        qui a été entendu, la réponse en texte et la réponse dite par la voix que vous avez choisie. En recherche. Les nouvelles clés n’incluent pas la permission
         `converse` : cochez-la quand vous créez la clé. L’audio envoyé et la réponse sont décomptés.
       requestBody:
         required: true
@@ -206,11 +209,26 @@ paths:
               required: [file]
               properties:
                 file: { type: string, format: binary, description: "Ce que la personne a dit." }
+                language:
+                  type: string
+                  enum: [ha, dje, ff, kr, tmh]
+                  default: ha
+                  description: La langue que parle la personne, qui est aussi celle de la réponse.
+                voice:
+                  type: string
+                  default: female-1
+                  examples: [female-1]
+                  description: >-
+                    La voix qui répond : un numéro dans la langue `language`, par exemple `female-1` ou `male-2`
+                    (voir GET /v1/voices). Sans lui, c’est la voix `female-1` de la langue qui répond. Un numéro
+                    inconnu renvoie `400 unknown_voice`.
                 persona:
                   type: string
-                  enum: [nadia]
-                  default: nadia
-                  description: Qui répond. `nadia` est le seul personnage.
+                  deprecated: true
+                  description: >-
+                    Obsolète : utilisez `voice`. L’ancien nom du même champ, toujours accepté ; il prend lui aussi un
+                    numéro. Si les deux sont envoyés, c’est `voice` qui compte. Les erreurs liées à ce champ utilisent
+                    `unknown_persona`.
                 session_id:
                   type: string
                   maxLength: 100
@@ -253,17 +271,26 @@ paths:
               example:
                 data:
                   - { id: speech-recognition, task: transcribe, endpoint: /v1/transcribe, scope: transcribe, languages: [ha, dje, fr], status: beta }
-                  - { id: speech-synthesis, task: speech, endpoint: /v1/speech, scope: speech, languages: [ha, fr, dje], status: beta }
+                  - { id: speech-synthesis, task: speech, endpoint: /v1/speech, scope: speech, languages: [ha, fr, dje, ff, kr, tmh], status: beta }
                   - { id: translation, task: translate, endpoint: /v1/translate, scope: translate, languages: [ha, fr], status: beta }
-                  - { id: voice-agent, task: converse, endpoint: /v1/converse, scope: converse, languages: [ha], status: research }
+                  - { id: voice-agent, task: converse, endpoint: /v1/converse, scope: converse, languages: [ha, dje, ff, kr, tmh], status: research }
 
   /v1/voices:
     get:
       tags: [Models and voices]
       operationId: listVoices
       summary: Lister les voix
-      description: Les voix avec lesquelles `/v1/speech` parle, et leurs langues. Aucune clé nécessaire.
+      description: >-
+        Les voix avec lesquelles `/v1/speech` et `/v1/converse` parlent : une entrée par langue et par numéro, 34 en
+        tout. Une voix, c’est une langue et un numéro : `female-1` en haoussa et `female-1` en zarma sont deux voix.
+        Un numéro garde toujours le même sens. Aucune clé nécessaire.
       security: []
+      parameters:
+        - name: language
+          in: query
+          required: false
+          description: Ne lister que les voix de cette langue. Une langue que l’API ne parle pas renvoie `400 unsupported_language`.
+          schema: { $ref: "#/components/schemas/SpeechLanguage" }
       responses:
         "200":
           description: Les voix.
@@ -275,12 +302,17 @@ paths:
                   data:
                     type: array
                     items: { $ref: "#/components/schemas/Voice" }
-              example:
-                data:
-                  - { id: nadia, languages: [ha], language: ha, description: "Warm and patient (female)" }
-                  - { id: warm, languages: [ha], language: ha, description: "Alias of nadia" }
-                  - { id: fr, languages: [fr], language: fr, description: "French reference voice" }
-                  - { id: mouhamad, languages: [dje, ha], language: dje, description: "Male; Zarma and Hausa" }
+              examples:
+                kanuri:
+                  summary: GET /v1/voices?language=kr
+                  value:
+                    data:
+                      - { id: female-1, language: kr, languages: [kr], gender: female, default: true, description: "Female voice 1 in Kanuri", emotions: [neutral] }
+                      - { id: male-1, language: kr, languages: [kr], gender: male, default: false, description: "Male voice 1 in Kanuri", emotions: [neutral] }
+                      - { id: male-2, language: kr, languages: [kr], gender: male, default: false, description: "Male voice 2 in Kanuri", emotions: [neutral] }
+                      - { id: male-3, language: kr, languages: [kr], gender: male, default: false, description: "Male voice 3 in Kanuri", emotions: [neutral] }
+                      - { id: male-4, language: kr, languages: [kr], gender: male, default: false, description: "Male voice 4 in Kanuri", emotions: [neutral] }
+        "400": { $ref: "#/components/responses/BadRequest" }
 
   /v1/usage:
     get:
@@ -337,6 +369,11 @@ components:
       enum: [ha, dje, fr]
       default: ha
       description: "La langue parlée : `ha` haoussa, `dje` zarma, `fr` français."
+    SpeechLanguage:
+      type: string
+      enum: [ha, dje, ff, kr, tmh, fr]
+      default: ha
+      description: "`ha` haoussa, `dje` zarma, `ff` peul, `kr` kanouri, `tmh` tamasheq, `fr` français."
     TranslateLanguage:
       type: string
       enum: [ha, fr]
@@ -350,15 +387,21 @@ components:
           type: string
           maxLength: 2000
           description: Ce qu’il faut dire. Jusqu’à 2 000 caractères.
+        language:
+          $ref: "#/components/schemas/SpeechLanguage"
+          description: La langue du texte, qui est aussi la langue dans laquelle vous choisissez la voix.
         voice:
           type: string
-          enum: [nadia, warm, mouhamad, fr]
-          default: nadia
-          description: Qui le dit. Voir GET /v1/voices.
-        language:
+          default: female-1
+          examples: [female-1]
+          description: >-
+            Un numéro dans la langue `language`, par exemple `female-1` ou `male-2` (voir GET /v1/voices). Sans lui,
+            c’est la voix par défaut de la langue qui parle : `female-1`, ou `male-1` en français. Un numéro inconnu
+            renvoie `400 unknown_voice`.
+        emotion:
           type: string
-          enum: [ha, dje, fr]
-          description: "La langue du texte. Par défaut, la première langue de la voix ; elle doit faire partie des langues que la voix parle."
+          default: neutral
+          description: "L’une des émotions (`emotions`) de la voix dans cette langue (GET /v1/voices). Aujourd’hui, chaque voix a `neutral`."
         format:
           type: string
           enum: [wav, mp3, opus, json]
@@ -368,8 +411,9 @@ components:
       type: object
       properties:
         model: { type: string, example: speech-synthesis }
-        voice: { type: string, example: nadia }
+        voice: { type: string, example: female-1 }
         language: { type: string, example: ha }
+        emotion: { type: string, example: neutral }
         audio_seconds: { type: number, example: 2.4 }
         audio: { type: string, description: "WAV en base64." }
         sample_rate: { type: integer, example: 24000 }
@@ -410,7 +454,9 @@ components:
       type: object
       properties:
         model: { type: string, example: voice-agent }
-        persona: { type: string, example: nadia }
+        voice: { type: string, example: female-1, description: "La voix qui a répondu." }
+        persona: { type: string, example: female-1, deprecated: true, description: "Répète `voice`, pour les clients plus anciens." }
+        language: { type: string, example: ha, description: "La langue du tour." }
         session_id: { type: [string, "null"] }
         heard: { type: string, description: "Ce que la personne a dit, en texte." }
         reply: { type: string, description: "La réponse, en texte." }
@@ -430,10 +476,17 @@ components:
     Voice:
       type: object
       properties:
-        id: { type: string, example: nadia }
-        languages: { type: array, items: { type: string } }
-        language: { type: string, description: "La première langue de la voix." }
-        description: { type: string }
+        id: { type: string, example: female-1, description: "Le numéro. Envoyez-le dans `voice`, avec la langue `language` de cette entrée." }
+        language: { type: string, example: ha, description: "La langue de l’entrée." }
+        languages: { type: array, items: { type: string }, example: [ha], description: "La même langue, sous forme de liste, pour les clients plus anciens." }
+        gender: { type: string, enum: [female, male] }
+        default: { type: boolean, description: "Vrai pour la voix qui parle quand une requête dans cette langue n’en nomme aucune." }
+        description: { type: string, example: "Female voice 1 in Hausa" }
+        emotions:
+          type: array
+          items: { type: string }
+          example: [neutral]
+          description: Les émotions de cette voix dans cette langue. Aujourd’hui, chaque voix a `neutral`.
     Usage:
       type: object
       properties:
@@ -452,11 +505,11 @@ components:
 
   responses:
     BadRequest:
-      description: "La requête n’était pas utilisable : `invalid_request`, `invalid_json`, `missing_text`, `missing_file`, `empty_audio`, `unknown_voice`, `unsupported_language`, `unsupported_pair`, `unknown_persona`."
+      description: "La requête n’était pas utilisable : `invalid_request`, `invalid_json`, `missing_text`, `missing_file`, `empty_audio`, `unknown_voice`, `unknown_emotion`, `unsupported_language`, `unsupported_pair`, `unknown_persona`."
       content:
         application/json:
           schema: { $ref: "#/components/schemas/Error" }
-          example: { error: { type: unknown_voice, message: "Unknown voice. Try one of: nadia, warm, fr, mouhamad.", request_id: 3f2a9c1e5b7d4e8fa0c2b6d9e1f3a5c7 } }
+          example: { error: { type: unknown_voice, message: "Unknown voice in Kanuri ('kr'). Try one of: female-1, male-1, male-2, male-3, male-4.", request_id: 3f2a9c1e5b7d4e8fa0c2b6d9e1f3a5c7 } }
     Unauthorized:
       description: "Pas de clé, une clé qui n’est pas une clé Namu, ou une clé révoquée : `missing_api_key`, `invalid_api_key`, `key_revoked`."
       content:

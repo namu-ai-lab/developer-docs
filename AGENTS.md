@@ -22,4 +22,5 @@ the namu MCP server (namu plugin): run `/namu:web` or `/namu:cloud`, or call `te
 - Video frames (`snippets/video.jsx` `VideoSlot`) stay empty until a real video link exists; MAINTAINING.md lists them.
 - `consent.js` (run by Mintlify on every page) loads Google Analytics in Consent Mode with the cookie card, as on namuai-lab.com. Keep it the only GA loader: do not add `integrations.ga4` in docs.json, which would load GA twice.
 - Never name what runs behind the API in a public page: no model providers or routers, no upstream models, no cloud or hosting vendors. Say what Namu does and keeps, not what it runs on (the founder, 27 Nov 2026).
+- Voices are a language and a number (`"language": "ha", "voice": "female-1"`). Never write a speaker's name or an older voice id anywhere in this repo, URLs included; never say whose voice a number is.
 - Hausa and Zarma examples are marked for native review.

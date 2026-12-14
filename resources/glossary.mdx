@@ -21,15 +21,11 @@ icon: "book-a"
 </ResponseField>
 
 <ResponseField name="Language code">
-  `ha` Hausa, `dje` Zarma, `fr` French: the ISO 639 codes the API uses.
+  `ha` Hausa, `dje` Zarma, `ff` Fulfulde, `kr` Kanuri, `tmh` Tamasheq, `fr` French: the ISO 639 codes the API uses.
 </ResponseField>
 
 <ResponseField name="Opus">
   A compact audio format for speech. The API returns it with `"format": "opus"` (Ogg Opus) and reads it in voice notes.
-</ResponseField>
-
-<ResponseField name="Persona">
-  Who answers in the voice agent. `nadia` is the only one.
 </ResponseField>
 
 <ResponseField name="Quota exceeded">
@@ -53,5 +49,5 @@ icon: "book-a"
 </ResponseField>
 
 <ResponseField name="Voice">
-  Who speaks in `/v1/speech`: `nadia` (or `warm`), `mouhamad`, `fr`. Each is used with its speaker's consent.
+  A language and a number, such as `"language": "ha", "voice": "female-1"`. The same number in two languages names two different voices, and a number never changes meaning. See [voices](/voices-and-languages).
 </ResponseField>

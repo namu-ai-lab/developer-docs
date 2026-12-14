@@ -10,7 +10,7 @@ When a request fails, the API answers with an HTTP status and this body:
 {
   "error": {
     "type": "unknown_voice",
-    "message": "Unknown voice. Try one of: nadia, warm, fr, mouhamad.",
+    "message": "Unknown voice in Kanuri ('kr'). Try one of: female-1, male-1, male-2, male-3, male-4.",
     "request_id": "3f2a9c1e5b7d4e8fa0c2b6d9e1f3a5c7"
   }
 }
@@ -47,10 +47,11 @@ A request that fails counts nothing against your allowance.
     | `missing_text` | `text` is missing or empty. |
     | `missing_file` | No multipart field named `file`. |
     | `empty_audio` | The audio file is empty. |
-    | `unknown_voice` | No such voice. The message lists the voices. |
-    | `unsupported_language` | The endpoint, or the voice, does not speak that language. |
+    | `unknown_voice` | The language has no voice with this number. The message lists the numbers it has. |
+    | `unknown_emotion` | The voice does not have this emotion in this language. The message lists the ones it has. |
+    | `unsupported_language` | The endpoint does not speak that language. |
     | `unsupported_pair` | Translation is between Hausa and French only. |
-    | `unknown_persona` | The voice agent's only persona is `nadia`. |
+    | `unknown_persona` | The same as `unknown_voice`, when the request used the older `persona` field of `/v1/converse`. |
   </Accordion>
   <Accordion title="401 and 403 · the key" icon="key-round">
     | `type` | When |

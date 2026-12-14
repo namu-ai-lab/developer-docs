@@ -21,24 +21,24 @@ import { VideoSlot } from "/snippets/video.jsx";
     ```
     On Windows PowerShell: `$env:NAMU_API_KEY = "namu_sk_..."`
   </Step>
-  <Step title="Ask Nadia to speak">
+  <Step title="Ask the API to speak">
     ```bash
     curl https://api.namuai-lab.com/v1/speech \
       -H "Authorization: Bearer $NAMU_API_KEY" \
       -H "Content-Type: application/json" \
-      -d '{"text": "Sannu da zuwa! Muna farin cikin jin muryarku.", "voice": "nadia", "format": "mp3"}' \
+      -d '{"text": "Sannu da zuwa! Muna farin cikin jin muryarku.", "language": "ha", "voice": "female-1", "format": "mp3"}' \
       -o welcome.mp3
     ```
     The first request after a quiet spell can take up to a minute. The next one is quicker.
   </Step>
   <Step title="Listen">
-    Open `welcome.mp3`: *"Welcome! We are glad to hear your voice."* Then try Zarma:
+    Open `welcome.mp3`: *"Welcome! We are glad to hear your voice."* Then try Zarma. `female-1` in Zarma is a different voice from `female-1` in Hausa:
 
     ```bash
     curl https://api.namuai-lab.com/v1/speech \
       -H "Authorization: Bearer $NAMU_API_KEY" \
       -H "Content-Type: application/json" \
-      -d '{"text": "Fofo! Mate ni go?", "voice": "mouhamad", "format": "mp3"}' \
+      -d '{"text": "Fofo! Mate ni go?", "language": "dje", "voice": "female-1", "format": "mp3"}' \
       -o fofo.mp3
     ```
   </Step>

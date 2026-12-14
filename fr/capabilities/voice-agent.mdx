@@ -1,6 +1,6 @@
 ---
 title: "Agent vocal"
-description: "Une conversation parlée en haoussa : envoyez ce qu’une personne a dit, recevez la réponse en texte et en parole."
+description: "Une conversation parlée en haoussa, en zarma, en peul, en kanouri ou en tamasheq : envoyez ce qu’une personne a dit, recevez la réponse en texte et en parole."
 icon: "message-circle"
 tag: "RECHERCHE"
 ---
@@ -15,11 +15,11 @@ import { VideoSlot } from "/snippets/video.jsx";
 
 ## Vue d’ensemble
 
-`POST /v1/converse` traite un tour de conversation. Vous envoyez ce que la personne a dit ; l’API renvoie ce qu’elle a entendu, une réponse écrite en haoussa, et cette réponse dite par Nadia. Faites écouter l’audio, enregistrez ce que la personne dit ensuite, et envoyez-le à nouveau.
+`POST /v1/converse` traite un tour de conversation. Vous envoyez ce que la personne a dit et la langue qu’elle parle ; l’API renvoie ce qu’elle a entendu et une réponse dans cette langue, en texte et dite par la voix que vous avez choisie. Faites écouter l’audio, enregistrez ce que la personne dit ensuite, et envoyez-le à nouveau.
 
 - **Modèle :** `voice-agent` (recherche)
-- **Langue :** haoussa
-- **Personnage :** `nadia`
+- **Langues :** haoussa `ha` (par défaut), zarma `dje`, peul `ff`, kanouri `kr`, tamasheq `tmh`
+- **Voix :** n’importe quel numéro de cette langue, par exemple `female-1` (par défaut) ou `male-2`. Voir les [voix](/fr/voices-and-languages).
 - **Ce qui est compté :** l’audio que vous envoyez plus la réponse parlée
 
 Namu ne conserve aucune conversation, seulement des métadonnées sur chaque appel (durée, statut, temps de réponse).
@@ -35,6 +35,8 @@ Les nouvelles clés n’incluent pas la permission `converse`. Quand vous créez
   curl https://api.namuai-lab.com/v1/converse \
     -H "Authorization: Bearer $NAMU_API_KEY" \
     -F file=@hello.ogg \
+    -F language=ha \
+    -F voice=female-1 \
     -F session_id=demo-42
   ```
 
@@ -48,7 +50,7 @@ Les nouvelles clés n’incluent pas la permission `converse`. Quand vous créez
           "https://api.namuai-lab.com/v1/converse",
           headers={"Authorization": f"Bearer {os.environ['NAMU_API_KEY']}"},
           files={"file": audio},
-          data={"session_id": "demo-42"},
+          data={"language": "ha", "voice": "female-1", "session_id": "demo-42"},
           timeout=300,
       ).json()
 
@@ -60,6 +62,8 @@ Les nouvelles clés n’incluent pas la permission `converse`. Quand vous créez
   ```javascript JavaScript
   const form = new FormData();
   form.append("file", new Blob([await readFile("hello.ogg")]), "hello.ogg");
+  form.append("language", "ha");
+  form.append("voice", "female-1");
   form.append("session_id", "demo-42");
 
   const turn = await fetch("https://api.namuai-lab.com/v1/converse", {
@@ -75,7 +79,9 @@ Les nouvelles clés n’incluent pas la permission `converse`. Quand vous créez
 ```json Réponse
 {
   "model": "voice-agent",
-  "persona": "nadia",
+  "voice": "female-1",
+  "persona": "female-1",
+  "language": "ha",
   "session_id": "demo-42",
   "heard": "sannu yaya kike",
   "reply": "Lafiya lau, na gode. Me zan iya taimaka maka da shi?",
@@ -91,19 +97,29 @@ Les nouvelles clés n’incluent pas la permission `converse`. Quand vous créez
   Ce que la personne a dit. Tout format accepté par la [transcription](/fr/capabilities/speech-to-text#audio-pris-en-charge).
 </ParamField>
 
-<ParamField body="persona" type="string" default="nadia">
-  Qui répond. `nadia` est le seul personnage.
+<ParamField body="language" type="string" default="ha">
+  La langue que parle la personne, qui est aussi celle de la réponse : `ha`, `dje`, `ff`, `kr` ou `tmh`.
+</ParamField>
+
+<ParamField body="voice" type="string" default="female-1">
+  La voix qui répond : un numéro dans cette langue, par exemple `female-1` ou `male-2`. Sans lui, c’est la voix `female-1` de la langue qui répond. Un numéro que la langue n’a pas renvoie `400 unknown_voice`.
+</ParamField>
+
+<ParamField body="persona" type="string" deprecated>
+  Obsolète : utilisez `voice`. C’est l’ancien nom du même champ ; il est toujours accepté, et il prend lui aussi un numéro. Si une requête envoie les deux, c’est `voice` qui compte. Les erreurs liées à ce champ utilisent `unknown_persona`.
 </ParamField>
 
 <ParamField body="session_id" type="string">
   Votre propre identifiant pour la conversation, jusqu’à 100 caractères. Il revient dans la réponse pour que vous puissiez associer les tours ; l’API ne le conserve jamais.
 </ParamField>
 
+Dans la réponse, `voice` est la voix qui a répondu et `language` la langue du tour. `persona` répète `voice`, pour les clients plus anciens.
+
 ## Ce qu’il ne fait pas encore
 
 - **Pas de mémoire d’un tour à l’autre.** Chaque requête est indépendante ; l’API ne garde pas la conversation.
 - **Pas de diffusion en continu.** La réponse arrive quand elle est prête, en un seul fichier.
-- **Haoussa uniquement.**
+- **Pas en français.** `language=fr` renvoie `400 unsupported_language`.
 
 Si aucune parole n’est trouvée dans l’enregistrement, la réponse est `422 nothing_heard` : demandez à la personne de parler à nouveau.
 

@@ -1,6 +1,6 @@
 ---
 title: "Text to speech"
-description: "Turn text into natural speech in Hausa, Zarma or French, with a voice your listeners will trust."
+description: "Turn text into natural speech in Hausa, Zarma, Fulfulde, Kanuri, Tamasheq or French, with a voice your listeners will trust."
 icon: "audio-lines"
 ---
 
@@ -14,7 +14,8 @@ import { VoiceGallery } from "/snippets/voices.jsx";
 `POST /v1/speech` takes up to 2,000 characters of text and returns the audio, spoken by the voice you choose. Use it to read messages to people who prefer listening to reading: health reminders, farming advice, school lessons, announcements, a reply in a chat app.
 
 - **Model:** `speech-synthesis` (beta)
-- **Languages:** Hausa `ha`, Zarma `dje`, French `fr`
+- **Languages:** Hausa `ha`, Zarma `dje`, Fulfulde `ff`, Kanuri `kr`, Tamasheq `tmh`, French `fr`
+- **Voices:** 34, chosen by language and number, such as `"language": "ha", "voice": "female-1"`
 - **Output:** WAV (default), MP3, Ogg Opus, or JSON with base64 audio
 - **Counts:** the length of the audio returned
 
@@ -25,7 +26,7 @@ import { VoiceGallery } from "/snippets/voices.jsx";
   curl https://api.namuai-lab.com/v1/speech \
     -H "Authorization: Bearer $NAMU_API_KEY" \
     -H "Content-Type: application/json" \
-    -d '{"text": "Damina ta kama. Lokaci ya yi da manoma su fara shuka gero da dawa.", "voice": "nadia", "format": "mp3"}' \
+    -d '{"text": "Damina ta kama. Lokaci ya yi da manoma su fara shuka gero da dawa.", "language": "ha", "voice": "female-1", "format": "mp3"}' \
     -o farming.mp3
   ```
 
@@ -38,7 +39,8 @@ import { VoiceGallery } from "/snippets/voices.jsx";
       headers={"Authorization": f"Bearer {os.environ['NAMU_API_KEY']}"},
       json={
           "text": "Damina ta kama. Lokaci ya yi da manoma su fara shuka gero da dawa.",
-          "voice": "nadia",
+          "language": "ha",
+          "voice": "female-1",
           "format": "mp3",
       },
       timeout=120,
@@ -56,7 +58,8 @@ import { VoiceGallery } from "/snippets/voices.jsx";
     },
     body: JSON.stringify({
       text: "Damina ta kama. Lokaci ya yi da manoma su fara shuka gero da dawa.",
-      voice: "nadia",
+      language: "ha",
+      voice: "female-1",
       format: "mp3",
     }),
   });
@@ -72,12 +75,16 @@ import { VoiceGallery } from "/snippets/voices.jsx";
   What to say, up to 2,000 characters. Write it as you want it heard: spell out abbreviations your listeners would not say.
 </ParamField>
 
-<ParamField body="voice" type="string" default="nadia">
-  `nadia` (or its alias `warm`), `mouhamad` or `fr`. See [voices](/voices-and-languages).
+<ParamField body="language" type="string" default="ha">
+  `ha`, `dje`, `ff`, `kr`, `tmh` or `fr`: the language of the text, and the language whose voices you choose from.
 </ParamField>
 
-<ParamField body="language" type="string">
-  `ha`, `dje` or `fr`. Defaults to the voice's first language; it must be a language the voice speaks.
+<ParamField body="voice" type="string" default="female-1">
+  A number in that language, such as `female-2` or `male-1`. Without it, the language's default speaks: `female-1`, or `male-1` in French. A number means something only with its language: `female-1` in Hausa and in Zarma are two different voices. See [voices](/voices-and-languages).
+</ParamField>
+
+<ParamField body="emotion" type="string" default="neutral">
+  One of the voice's `emotions` in that language, as `GET /v1/voices` lists them. Today every voice has `neutral`.
 </ParamField>
 
 <ParamField body="format" type="string" default="wav">
@@ -87,6 +94,8 @@ import { VoiceGallery } from "/snippets/voices.jsx";
 ## Voices
 
 <VoiceGallery />
+
+Every language has its own numbers. The full list, and how numbers work, is on [voices and languages](/voices-and-languages).
 
 ## Output formats
 
@@ -104,8 +113,9 @@ With `json`, the answer looks like this:
 ```json
 {
   "model": "speech-synthesis",
-  "voice": "nadia",
+  "voice": "female-1",
   "language": "ha",
+  "emotion": "neutral",
   "audio_seconds": 4.2,
   "audio": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAwF0AAIC7AAACABAAZGF0YQAAAAA...",
   "sample_rate": 24000

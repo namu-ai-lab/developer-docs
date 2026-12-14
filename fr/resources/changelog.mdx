@@ -5,6 +5,18 @@ icon: "history"
 rss: true
 ---
 
+<Update label="14 décembre 2026" description="Changement · speech-synthesis, voice-agent · /v1/voices, /v1/speech, /v1/converse">
+  ## Les voix, par langue et par numéro
+
+  Les voix se choisissent désormais par langue et par numéro (`female-1`, `male-2`). Les identifiants de voix d’avant continuent de fonctionner.
+
+  - 34 voix dans six langues : haoussa, zarma, peul, kanouri, tamasheq et français. Voir [Voix et langues](/fr/voices-and-languages).
+  - Un numéro n’a de sens qu’avec sa langue : `female-1` en haoussa et `female-1` en zarma sont deux voix différentes. Envoyez `language` avec `voice`.
+  - Une requête qui ne nomme aucune voix parle désormais avec la voix `female-1` de sa langue (`male-1` en français).
+  - `GET /v1/voices` donne une entrée par langue et par numéro, avec `gender`, `default` et `emotions`, et accepte `?language=ha` pour ne lister qu’une langue.
+  - `/v1/converse` reçoit la voix dans un nouveau champ `voice`, un numéro dans la langue du tour (`language`), et la renvoie dans `voice`. L’ancien champ fonctionne toujours.
+</Update>
+
 <Update label="Novembre 2026" description="Nouveauté · SDK">
   ## Bibliothèques officielles pour Python et JavaScript
 
@@ -26,9 +38,9 @@ rss: true
 </Update>
 
 <Update label="1er novembre 2026" description="Nouveauté · speech-synthesis · /v1/speech">
-  ## Synthèse vocale en zarma, et la voix `mouhamad`
+  ## Synthèse vocale en zarma
 
-  `/v1/speech` parle zarma (`"language": "dje"`) avec la nouvelle voix `mouhamad`, qui parle aussi haoussa. La voix française `fr` est de retour.
+  `/v1/speech` parle zarma (`"language": "dje"`) avec une nouvelle voix masculine, qui parle aussi haoussa. La voix française est de retour.
 </Update>
 
 <Update label="1er novembre 2026" description="Changement · /v1">
@@ -45,9 +57,9 @@ rss: true
 </Update>
 
 <Update label="31 octobre 2026" description="Retrait · /v1/speech, /v1/converse">
-  ## La voix `salim` est retirée
+  ## Une voix est retirée
 
-  Nous n’avons pas pu confirmer le consentement de la personne derrière la voix `salim` : elle a donc été retirée. Les requêtes qui la nomment renvoient `400 unknown_voice` (ou `unknown_persona`) ; aucune autre voix ne prend sa place.
+  Nous n’avons pas pu confirmer le consentement de la personne derrière une voix : elle a donc été retirée. Les requêtes qui la nomment renvoient une erreur `400` ; aucune autre voix ne prend sa place.
 </Update>
 
 <Update label="19 octobre 2026" description="Lancement · /v1">

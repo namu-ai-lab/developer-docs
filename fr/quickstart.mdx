@@ -36,14 +36,14 @@ L’API Namu est une simple API HTTPS : chaque requête est un `POST` ou un `G
   </Step>
 
   <Step title="Faire votre première requête">
-    Demandez à Nadia de dire « *Sannu da zuwa! Muna farin cikin jin muryarku.* » (Bienvenue ! Nous sommes heureux d’entendre votre voix.)
+    Demandez à l’API de dire « *Sannu da zuwa! Muna farin cikin jin muryarku.* » (Bienvenue ! Nous sommes heureux d’entendre votre voix.) en haoussa, avec la voix `female-1`.
 
     <CodeGroup>
       ```bash curl
       curl https://api.namuai-lab.com/v1/speech \
         -H "Authorization: Bearer $NAMU_API_KEY" \
         -H "Content-Type: application/json" \
-        -d '{"text": "Sannu da zuwa! Muna farin cikin jin muryarku.", "voice": "nadia"}' \
+        -d '{"text": "Sannu da zuwa! Muna farin cikin jin muryarku.", "language": "ha", "voice": "female-1"}' \
         -o welcome.wav
       ```
 
@@ -54,7 +54,7 @@ L’API Namu est une simple API HTTPS : chaque requête est un `POST` ou un `G
       response = requests.post(
           "https://api.namuai-lab.com/v1/speech",
           headers={"Authorization": f"Bearer {os.environ['NAMU_API_KEY']}"},
-          json={"text": "Sannu da zuwa! Muna farin cikin jin muryarku.", "voice": "nadia"},
+          json={"text": "Sannu da zuwa! Muna farin cikin jin muryarku.", "language": "ha", "voice": "female-1"},
           timeout=120,
       )
       response.raise_for_status()
@@ -73,7 +73,7 @@ L’API Namu est une simple API HTTPS : chaque requête est un `POST` ou un `G
           Authorization: `Bearer ${process.env.NAMU_API_KEY}`,
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ text: "Sannu da zuwa! Muna farin cikin jin muryarku.", voice: "nadia" }),
+        body: JSON.stringify({ text: "Sannu da zuwa! Muna farin cikin jin muryarku.", language: "ha", voice: "female-1" }),
       });
       if (!response.ok) throw new Error((await response.json()).error.message);
 
@@ -145,7 +145,7 @@ Renvoyez à l’API le fichier que vous venez de créer, et lisez ce qu’elle a
 
 <CardGroup cols={2}>
   <Card title="Choisir une voix" icon="audio-lines" href="/fr/voices-and-languages">
-    Nadia en haoussa, Mouhamad en zarma et en haoussa, et la voix française.
+    34 voix en haoussa, en zarma, en peul, en kanouri, en tamasheq et en français, choisies par langue et par numéro.
   </Card>
   <Card title="Traduire" icon="languages" href="/fr/capabilities/translation">
     Du haoussa vers le français et inversement, à partir d’un texte ou de la parole.
