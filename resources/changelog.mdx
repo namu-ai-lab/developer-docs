@@ -11,6 +11,12 @@ rss: true
   `pip install namu-ai` and `npm install namu-ai`: the whole API, typed responses, one error class per status, retries and timeouts built in. Open source under Apache 2.0 at [namu-ai-lab/namu-sdks](https://github.com/namu-ai-lab/namu-sdks).
 </Update>
 
+<Update label="28 November 2026" description="Feature · speech-recognition, speech-synthesis, voice-agent">
+  ## Fulfulde, Kanuri and Tamasheq
+
+  `/v1/transcribe` takes `language=ff` (Fulfulde), `language=kr` (Kanuri) and `language=tmh` (Tamasheq), and `/v1/speech` speaks them. `/v1/converse` takes a `language` field and holds the conversation in Hausa, Zarma, Fulfulde, Kanuri or Tamasheq. `/v1/models` lists the new languages. The three new languages are less proven than Hausa: test them with your own sentences and listeners.
+</Update>
+
 <Update label="7 November 2026" description="Feature · speech-recognition · /v1/transcribe">
   ## Speech recognition in Zarma and French
 

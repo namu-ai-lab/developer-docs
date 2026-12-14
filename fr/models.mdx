@@ -9,12 +9,12 @@ Derrière chaque point d’accès se trouve un modèle, nommé d’après sa tâ
 <div className="namu-grid not-prose">
   <a className="namu-tile" href="/fr/capabilities/speech-to-text">
     <span className="namu-tile-top"><span className="namu-tile-name">speech-recognition</span><span className="namu-status">Bêta</span></span>
-    <span className="namu-tile-text">Transcrit ce qui a été dit. Haoussa, zarma et français.</span>
+    <span className="namu-tile-text">Transcrit ce qui a été dit. Haoussa, zarma, peul, kanouri, tamasheq et français.</span>
     <code>POST /v1/transcribe · permission transcribe</code>
   </a>
   <a className="namu-tile" href="/fr/capabilities/text-to-speech">
     <span className="namu-tile-top"><span className="namu-tile-name">speech-synthesis</span><span className="namu-status">Bêta</span></span>
-    <span className="namu-tile-text">Lit un texte à voix haute avec la voix choisie. Haoussa, zarma et français.</span>
+    <span className="namu-tile-text">Lit un texte à voix haute avec la voix choisie. Haoussa, zarma, peul, kanouri, tamasheq et français.</span>
     <code>POST /v1/speech · permission speech</code>
   </a>
   <a className="namu-tile" href="/fr/capabilities/translation">
@@ -24,21 +24,23 @@ Derrière chaque point d’accès se trouve un modèle, nommé d’après sa tâ
   </a>
   <a className="namu-tile" href="/fr/capabilities/voice-agent">
     <span className="namu-tile-top"><span className="namu-tile-name">voice-agent</span><span className="namu-status namu-status--research">Recherche</span></span>
-    <span className="namu-tile-text">Tient une conversation orale en haoussa.</span>
+    <span className="namu-tile-text">Tient une conversation orale en haoussa, en zarma, en peul, en kanouri ou en tamasheq.</span>
     <code>POST /v1/converse · permission converse</code>
   </a>
 </div>
 
 ## Langues par modèle
 
-| Modèle | Haoussa `ha` | Zarma `dje` | Français `fr` |
-| --- | :---: | :---: | :---: |
-| `speech-recognition` | ✓ | ✓ | ✓ |
-| `speech-synthesis` | ✓ | ✓ | ✓ |
-| `translation` | ✓ | | ✓ |
-| `voice-agent` | ✓ | | |
+| Modèle | Langues |
+| --- | --- |
+| `speech-recognition` | haoussa `ha`, zarma `dje`, peul `ff`, kanouri `kr`, tamasheq `tmh`, français `fr` |
+| `speech-synthesis` | haoussa `ha`, zarma `dje`, peul `ff`, kanouri `kr`, tamasheq `tmh`, français `fr` |
+| `translation` | haoussa `ha` ⇄ français `fr` |
+| `voice-agent` | haoussa `ha`, zarma `dje`, peul `ff`, kanouri `kr`, tamasheq `tmh` |
 
 La traduction fonctionne uniquement entre le haoussa et le français, dans les deux sens. La traduction du zarma n’est pas encore dans l’API.
+
+Le peul, le kanouri et le tamasheq sont arrivés le 28 novembre 2026 et sont moins éprouvés que le haoussa. Testez-les avec vos propres phrases et vos auditeurs avant de vous y fier.
 
 ## Ce que signifie le statut
 

@@ -252,10 +252,10 @@ paths:
                     items: { $ref: "#/components/schemas/Model" }
               example:
                 data:
-                  - { id: speech-recognition, task: transcribe, endpoint: /v1/transcribe, scope: transcribe, languages: [ha, dje, fr], status: beta }
-                  - { id: speech-synthesis, task: speech, endpoint: /v1/speech, scope: speech, languages: [ha, fr, dje], status: beta }
-                  - { id: translation, task: translate, endpoint: /v1/translate, scope: translate, languages: [ha, fr], status: beta }
-                  - { id: voice-agent, task: converse, endpoint: /v1/converse, scope: converse, languages: [ha], status: research }
+                  - { id: speech-recognition, task: speech-recognition, endpoint: /v1/transcribe, scope: transcribe, languages: [ha, dje, fr, ff, kr, tmh], status: beta }
+                  - { id: speech-synthesis, task: speech-synthesis, endpoint: /v1/speech, scope: speech, languages: [ha, fr, dje, ff, kr, tmh], status: beta }
+                  - { id: translation, task: speech-translation, endpoint: /v1/translate, scope: translate, languages: [ha, fr], status: beta }
+                  - { id: voice-agent, task: conversation, endpoint: /v1/converse, scope: converse, languages: [ha, dje, ff, kr, tmh], status: research }
 
   /v1/voices:
     get:
@@ -334,9 +334,9 @@ components:
   schemas:
     TranscribeLanguage:
       type: string
-      enum: [ha, dje, fr]
+      enum: [ha, dje, fr, ff, kr, tmh]
       default: ha
-      description: "The language spoken: `ha` Hausa, `dje` Zarma, `fr` French."
+      description: "The language spoken: `ha` Hausa, `dje` Zarma, `fr` French, `ff` Fulfulde, `kr` Kanuri, `tmh` Tamasheq."
     TranslateLanguage:
       type: string
       enum: [ha, fr]
@@ -422,7 +422,7 @@ components:
       type: object
       properties:
         id: { type: string, example: speech-synthesis }
-        task: { type: string, example: speech }
+        task: { type: string, enum: [speech-recognition, speech-synthesis, speech-translation, conversation], example: speech-synthesis }
         endpoint: { type: string, example: /v1/speech }
         scope: { type: string, example: speech }
         languages: { type: array, items: { type: string } }
