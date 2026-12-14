@@ -369,15 +369,15 @@ components:
       enum: [ha, dje, fr, ff, kr, tmh]
       default: ha
       description: "La langue parlée : `ha` haoussa, `dje` zarma, `fr` français, `ff` peul, `kr` kanouri, `tmh` tamasheq."
+    TranslateLanguage:
+      type: string
+      enum: [ha, fr]
+      description: "`ha` haoussa ou `fr` français. Par défaut, la source est l’autre langue que la cible."
     SpeechLanguage:
       type: string
       enum: [ha, dje, ff, kr, tmh, fr]
       default: ha
       description: "`ha` haoussa, `dje` zarma, `ff` peul, `kr` kanouri, `tmh` tamasheq, `fr` français."
-    TranslateLanguage:
-      type: string
-      enum: [ha, fr]
-      description: "`ha` haoussa ou `fr` français. Par défaut, la source est l’autre langue que la cible."
 
     SpeechRequest:
       type: object
