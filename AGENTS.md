@@ -20,7 +20,7 @@ the namu MCP server (namu plugin): run `/namu:web` or `/namu:cloud`, or call `te
 - Every API fact must match the gateway; change `api-reference/openapi.yaml`, the page and `resources/changelog.mdx` together.
 - The libraries are `namu-ai` on PyPI and npm (`namu-ai-lab/namu-sdks`); keep `sdks/python.mdx` and `sdks/javascript.mdx` in step with them.
 - Video frames (`snippets/video.jsx` `VideoSlot`) stay empty until a real video link exists; MAINTAINING.md lists them.
-- `consent.js` (run by Mintlify on every page) loads Google Analytics in Consent Mode with the cookie card, as on namuai-lab.com. Keep it the only GA loader: do not add `integrations.ga4` in docs.json, which would load GA twice.
+- `consent.js` (run by Mintlify on every page) loads measurement in consent mode with the cookie card, as on namuai-lab.com. Keep it the only measurement loader: do not add a measurement integration in docs.json, which would load it twice.
 - `assistant.js` (run by Mintlify on every page) adds « Namu », the assistant: a bubble that opens the platform's
   conversation in a frame (platform.namuai-lab.com/[lang]/assistant). Nothing loads until it is tapped. Its knowledge
   lives in the platform repository (`src/assistant`), so a docs change that matters to it goes there too.
