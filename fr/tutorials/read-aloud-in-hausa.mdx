@@ -25,7 +25,7 @@ import { VideoSlot } from "/snippets/video.jsx";
   </Step>
 
   <Step title="Dire chaque message une seule fois">
-    Le nom du fichier est une empreinte de la voix et du texte, si bien que le même message n’est jamais généré deux fois :
+    Le nom du fichier est une empreinte de la langue, de la voix et du texte, si bien que le même message n’est jamais généré deux fois :
 
     ```python speak_all.py
     import hashlib
@@ -36,19 +36,19 @@ import { VideoSlot } from "/snippets/video.jsx";
     client = Namu()
     out = Path("audio")
     out.mkdir(exist_ok=True)
-    VOICE = "nadia"
+    LANGUAGE, VOICE = "ha", "female-1"
 
     for line in Path("messages.txt").read_text(encoding="utf-8").splitlines():
         text = line.strip()
         if not text:
             continue
-        name = hashlib.sha256(f"{VOICE}:{text}".encode()).hexdigest()[:16] + ".ogg"
+        name = hashlib.sha256(f"{LANGUAGE}:{VOICE}:{text}".encode()).hexdigest()[:16] + ".ogg"
         target = out / name
         if target.exists():
             print("kept   ", name)
             continue
         try:
-            target.write_bytes(client.speech(text, voice=VOICE, format="opus"))
+            target.write_bytes(client.speech(text, language=LANGUAGE, voice=VOICE, format="opus"))
             print("spoken ", name, "←", text[:40])
         except NamuError as e:
             print("failed ", e.type, "←", text[:40])
@@ -65,7 +65,8 @@ import { VideoSlot } from "/snippets/video.jsx";
 
 ## Adaptez-le
 
-- **Zarma :** mettez `VOICE = "mouhamad"` ; il parle zarma sauf indication contraire.
+- **Une autre voix :** mettez `VOICE = "male-2"`, ou tout autre numéro de la langue ([voix](/fr/voices-and-languages)).
+- **Zarma :** mettez `LANGUAGE = "dje"` et écrivez les messages en zarma.
 - **MP3 pour les anciens téléphones :** `format="mp3"` et des noms en `.mp3`.
 - **Servez les fichiers** depuis votre propre stockage ou un CDN ; n’appelez jamais l’API une fois par auditeur.
 

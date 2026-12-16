@@ -10,7 +10,7 @@ Quand une requête échoue, l’API répond avec un statut HTTP et ce corps :
 {
   "error": {
     "type": "unknown_voice",
-    "message": "Unknown voice. Try one of: nadia, warm, fr, mouhamad.",
+    "message": "Unknown voice in Kanuri ('kr'). Try one of: female-1, male-1, male-2, male-3, male-4.",
     "request_id": "3f2a9c1e5b7d4e8fa0c2b6d9e1f3a5c7"
   }
 }
@@ -47,10 +47,11 @@ Une requête qui échoue ne compte pas dans votre quota.
     | `missing_text` | `text` est absent ou vide. |
     | `missing_file` | Aucun champ multipart nommé `file`. |
     | `empty_audio` | Le fichier audio est vide. |
-    | `unknown_voice` | Cette voix n’existe pas. Le message donne la liste des voix. |
-    | `unsupported_language` | Le point d’accès, ou la voix, ne parle pas cette langue. |
+    | `unknown_voice` | La langue n’a pas de voix avec ce numéro. Le message donne les numéros qu’elle a. |
+    | `unknown_emotion` | La voix n’a pas cette émotion dans cette langue. Le message donne celles qu’elle a. |
+    | `unsupported_language` | Le point d’accès ne parle pas cette langue. |
     | `unsupported_pair` | La traduction se fait uniquement entre le haoussa et le français. |
-    | `unknown_persona` | Le seul personnage de l’agent vocal est `nadia`. |
+    | `unknown_persona` | Comme `unknown_voice`, quand la requête a utilisé l’ancien champ `persona` de `/v1/converse`. |
   </Accordion>
   <Accordion title="401 et 403 · la clé" icon="key-round">
     | `type` | Quand |

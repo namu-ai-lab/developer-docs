@@ -21,24 +21,24 @@ import { VideoSlot } from "/snippets/video.jsx";
     ```
     Dans Windows PowerShell : `$env:NAMU_API_KEY = "namu_sk_..."`
   </Step>
-  <Step title="Demandez à Nadia de parler">
+  <Step title="Faites parler l’API">
     ```bash
     curl https://api.namuai-lab.com/v1/speech \
       -H "Authorization: Bearer $NAMU_API_KEY" \
       -H "Content-Type: application/json" \
-      -d '{"text": "Sannu da zuwa! Muna farin cikin jin muryarku.", "voice": "nadia", "format": "mp3"}' \
+      -d '{"text": "Sannu da zuwa! Muna farin cikin jin muryarku.", "language": "ha", "voice": "female-1", "format": "mp3"}' \
       -o welcome.mp3
     ```
     La première requête après une période calme peut prendre jusqu’à une minute. La suivante est plus rapide.
   </Step>
   <Step title="Écoutez">
-    Ouvrez `welcome.mp3` : *« Bienvenue ! Nous sommes heureux d’entendre votre voix. »* Essayez ensuite le zarma :
+    Ouvrez `welcome.mp3` : *« Bienvenue ! Nous sommes heureux d’entendre votre voix. »* Essayez ensuite le zarma. `female-1` en zarma est une autre voix que `female-1` en haoussa :
 
     ```bash
     curl https://api.namuai-lab.com/v1/speech \
       -H "Authorization: Bearer $NAMU_API_KEY" \
       -H "Content-Type: application/json" \
-      -d '{"text": "Fofo! Mate ni go?", "voice": "mouhamad", "format": "mp3"}' \
+      -d '{"text": "Fofo! Mate ni go?", "language": "dje", "voice": "female-1", "format": "mp3"}' \
       -o fofo.mp3
     ```
   </Step>

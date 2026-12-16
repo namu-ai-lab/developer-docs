@@ -1,61 +1,85 @@
 ---
 title: "Voix et langues"
-description: "Écoutez chaque voix, puis choisissez celle qui convient aux personnes qui l’entendront."
+description: "Choisissez une voix par sa langue et son numéro : 34 voix dans six langues."
 icon: "audio-lines"
 ---
 
-import { VoiceGallery } from "/snippets/voices.jsx";
+`/v1/speech` et l’agent vocal parlent avec les voix ci-dessous. Vous en choisissez une avec deux champs : `language` et `voice`.
 
-`/v1/speech` parle avec l’une de ces voix. Chaque enregistrement ci-dessous a été produit par l’API. Appuyez sur lecture pour l’écouter : rien ne se télécharge avant.
+```json
+{ "text": "Sannu da zuwa!", "language": "ha", "voice": "female-1" }
+```
 
-<VoiceGallery lang="fr" />
+## Les voix
 
-| Voix | `voice` | Langues | Remarques |
-| --- | --- | --- | --- |
-| Nadia | `nadia` | Haoussa | La voix par défaut. Voix féminine, chaleureuse et patiente. |
-| Nadia | `warm` | Haoussa | Un autre nom pour `nadia`. |
-| Mouhamad | `mouhamad` | Zarma, haoussa | Voix masculine. Parle zarma, sauf si vous envoyez `"language": "ha"`. |
-| Français | `fr` | Français | La voix de référence en français. |
+| `language` | Voix féminines | Voix masculines |
+| --- | --- | --- |
+| Haoussa `ha` | `female-1` à `female-3` | `male-1` à `male-5` |
+| Zarma `dje` | `female-1` à `female-3` | `male-1` à `male-5` |
+| Peul `ff` | `female-1`, `female-2` | `male-1` à `male-3` |
+| Kanouri `kr` | `female-1` | `male-1` à `male-4` |
+| Tamasheq `tmh` | `female-1` à `female-3` | `male-1` à `male-4` |
+| Français `fr` | aucune | `male-1` |
+
+La voix par défaut est `female-1` dans chaque langue, et `male-1` en français. Envoyez le numéro dans `voice` : `"language": "kr", "voice": "male-3"` est la troisième voix masculine en kanouri.
+
+Ce sont les numéros qu’affichent les applications de Namu : « Féminine 1 » correspond à `female-1`, « Masculine 2 » à `male-2`.
 
 Chaque voix est utilisée avec le consentement de la personne dont c’est la voix. L’API ne propose pas de clonage de voix, et une voix dont le consentement n’a pas pu être confirmé a été retirée : une requête qui la nomme reçoit `400 unknown_voice`, jamais une autre voix à sa place.
 
-## Choisir la langue
+## Choisir une voix
 
-Une voix parle sa première langue, sauf indication contraire. Pour que Mouhamad parle haoussa :
+- **Envoyez `language` et `voice`.** Sans `language`, l’API parle haoussa (`ha`). Sans `voice`, c’est la voix par défaut de la langue qui parle : `female-1`, ou `male-1` en français.
+- **Un numéro n’a de sens qu’avec sa langue.** `female-1` en haoussa et `female-1` en zarma sont deux voix différentes. Envoyez toujours la langue avec le numéro.
+- **Un numéro garde toujours le même sens.** Une nouvelle voix prend le numéro libre suivant. Si une voix est un jour retirée, son numéro reste vide : il n’est donné à aucune autre voix, et une requête qui le demande reçoit `400 unknown_voice`, jamais une autre voix à sa place.
+- **Un numéro que la langue n’a pas** renvoie `400 unknown_voice`, et le message donne les numéros de cette langue :
 
 ```json
-{ "text": "Sannu! Yaya kuke?", "voice": "mouhamad", "language": "ha" }
+{
+  "error": {
+    "type": "unknown_voice",
+    "message": "Unknown voice in Kanuri ('kr'). Try one of: female-1, male-1, male-2, male-3, male-4.",
+    "request_id": "3f2a9c1e5b7d4e8fa0c2b6d9e1f3a5c7"
+  }
+}
 ```
 
-Demander à une voix une langue qu’elle ne parle pas renvoie `400 unsupported_language`, avec dans le message les langues qu’elle parle.
+Pour écouter une voix, appelez [`/v1/speech`](/fr/capabilities/text-to-speech) avec elle : une phrase courte ne coûte que quelques secondes de votre quota. L’API ne clone pas de voix : elle ne parle qu’avec les voix de cette page.
 
 ## Langues
 
-| Langue | Code | Où on la parle | Transcription | Synthèse vocale | Traduction |
-| --- | --- | --- | :---: | :---: | :---: |
-| Haoussa | `ha` | Au Niger, au Nigeria et dans toute l’Afrique de l’Ouest | ✓ | ✓ | ✓ (avec le français) |
-| Zarma | `dje` | Dans l’ouest du Niger, le long du fleuve | ✓ | ✓ | |
-| Français | `fr` | Parlé au Niger et dans toute l’Afrique de l’Ouest | ✓ | ✓ | ✓ (avec le haoussa) |
-
-<Info>
-  Le peul et le tamasheq font partie des recherches du Lab, pas encore de l’API. Nous ajoutons une langue à l’API quand nous pouvons mesurer qu’elle fonctionne.
-</Info>
+La synthèse vocale parle les six langues ci-dessus, et l’[agent vocal](/fr/capabilities/voice-agent) répond dans toutes, sauf le français. Les autres tâches possibles dans chaque langue sont sur la page [Modèles](/fr/models).
 
 ## Obtenir la liste dans le code
 
 ```bash
-curl https://api.namuai-lab.com/v1/voices
+curl "https://api.namuai-lab.com/v1/voices?language=ha"
 ```
 
 ```json
 {
   "data": [
-    { "id": "nadia", "languages": ["ha"], "language": "ha", "description": "Warm and patient (female)" },
-    { "id": "warm", "languages": ["ha"], "language": "ha", "description": "Alias of nadia" },
-    { "id": "fr", "languages": ["fr"], "language": "fr", "description": "French reference voice" },
-    { "id": "mouhamad", "languages": ["dje", "ha"], "language": "dje", "description": "Male; Zarma and Hausa" }
+    { "id": "female-1", "language": "ha", "languages": ["ha"], "gender": "female", "default": true, "description": "Female voice 1 in Hausa", "emotions": ["neutral"] },
+    { "id": "female-2", "language": "ha", "languages": ["ha"], "gender": "female", "default": false, "description": "Female voice 2 in Hausa", "emotions": ["neutral"] },
+    { "id": "female-3", "language": "ha", "languages": ["ha"], "gender": "female", "default": false, "description": "Female voice 3 in Hausa", "emotions": ["neutral"] },
+    { "id": "male-1", "language": "ha", "languages": ["ha"], "gender": "male", "default": false, "description": "Male voice 1 in Hausa", "emotions": ["neutral"] },
+    { "id": "male-2", "language": "ha", "languages": ["ha"], "gender": "male", "default": false, "description": "Male voice 2 in Hausa", "emotions": ["neutral"] },
+    { "id": "male-3", "language": "ha", "languages": ["ha"], "gender": "male", "default": false, "description": "Male voice 3 in Hausa", "emotions": ["neutral"] },
+    { "id": "male-4", "language": "ha", "languages": ["ha"], "gender": "male", "default": false, "description": "Male voice 4 in Hausa", "emotions": ["neutral"] },
+    { "id": "male-5", "language": "ha", "languages": ["ha"], "gender": "male", "default": false, "description": "Male voice 5 in Hausa", "emotions": ["neutral"] }
   ]
 }
 ```
 
-Aucune clé n’est nécessaire. Si vous affichez un choix de voix, lisez cette liste au démarrage de votre application : une nouvelle voix y apparaîtra sans mise à jour.
+Sans `?language=`, la liste compte une entrée par langue et par numéro, 34 en tout. Aucune clé n’est nécessaire. Chaque entrée contient :
+
+| Champ | Ce que c’est |
+| --- | --- |
+| `id` | Le numéro. Envoyez-le dans `voice`. |
+| `language` | La langue de l’entrée. Envoyez-la dans `language`. `languages` donne la même langue sous forme de liste, pour les clients plus anciens. |
+| `gender` | `female` (voix féminine) ou `male` (voix masculine). |
+| `default` | `true` pour la voix qui parle quand une requête n’en nomme aucune. |
+| `description` | La voix décrite en anglais, par exemple « Female voice 1 in Hausa ». |
+| `emotions` | Les émotions de cette voix dans cette langue. Aujourd’hui, chaque voix a `neutral`. |
+
+Une langue que l’API ne parle pas renvoie `400 unsupported_language`. Si vous affichez un choix de voix, lisez cette liste au démarrage de votre application : une nouvelle voix y apparaîtra sans mise à jour.

@@ -113,7 +113,7 @@ Si aucune parole n’est trouvée dans l’enregistrement, la réponse est `422 
 
 ## Recevoir la traduction parlée
 
-Ajoutez `include_audio` et la réponse contient un champ `audio` : la traduction parlée, en WAV base64 (24 kHz, mono). Avec du JSON, mettez-le dans le corps ; avec de l’audio, en champ de formulaire ou en paramètre de requête.
+Ajoutez `include_audio` et la réponse contient un champ `audio` : la traduction parlée, en WAV base64 (24 kHz, mono). Avec du JSON, mettez-le dans le corps ; avec de l’audio, en champ de formulaire ou en paramètre de requête. La traduction est dite par la voix par défaut de la langue cible : `female-1` en haoussa, `male-1` en français. Ici, la voix ne se choisit pas.
 
 ```json
 { "text": "Bonjour, comment allez-vous ?", "source": "fr", "target": "ha", "include_audio": true }

@@ -51,7 +51,7 @@ Créez une clé dans la [console](https://platform.namuai-lab.com/fr/account/key
   from namu import Namu
 
   client = Namu()
-  audio = client.speech("Sannu da zuwa!", voice="nadia", format="mp3")
+  audio = client.speech("Sannu da zuwa!", language="ha", voice="female-1", format="mp3")
   open("welcome.mp3", "wb").write(audio)
   ```
 
@@ -60,7 +60,7 @@ Créez une clé dans la [console](https://platform.namuai-lab.com/fr/account/key
   import { Namu } from "namu-ai";
 
   const namu = new Namu();
-  const audio = await namu.speech("Sannu da zuwa!", { voice: "nadia", format: "mp3" });
+  const audio = await namu.speech("Sannu da zuwa!", { language: "ha", voice: "female-1", format: "mp3" });
   await writeFile("welcome.mp3", Buffer.from(audio));
   ```
 
@@ -68,7 +68,7 @@ Créez une clé dans la [console](https://platform.namuai-lab.com/fr/account/key
   curl https://api.namuai-lab.com/v1/speech \
     -H "Authorization: Bearer $NAMU_API_KEY" \
     -H "Content-Type: application/json" \
-    -d '{"text": "Sannu da zuwa!", "voice": "nadia", "format": "mp3"}' \
+    -d '{"text": "Sannu da zuwa!", "language": "ha", "voice": "female-1", "format": "mp3"}' \
     -o welcome.mp3
   ```
 </CodeGroup>

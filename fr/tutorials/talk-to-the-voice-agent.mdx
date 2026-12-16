@@ -11,7 +11,7 @@ import { VideoSlot } from "/snippets/video.jsx";
 
 <Note>L’agent vocal est un aperçu de recherche. Ses réponses peuvent être fausses ; servez-vous-en pour explorer.</Note>
 
-**Ce que vous allez construire :** une boucle dans le terminal. Appuyez sur Entrée, parlez en haoussa jusqu’à huit secondes, et écoutez Nadia répondre.
+**Ce que vous allez construire :** une boucle dans le terminal. Appuyez sur Entrée, parlez en haoussa jusqu’à huit secondes, et écoutez l’agent répondre avec la voix `female-1`.
 
 **Ce qu’il vous faut :**
 - une clé avec la permission **Agent vocal · converse** ([en créer une](https://platform.namuai-lab.com/fr/account/keys)) ;
@@ -39,14 +39,14 @@ import { VideoSlot } from "/snippets/video.jsx";
         input("Press Enter and speak in Hausa (Ctrl+C to stop)… ")
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *MIC, "-t", "8", "-ac", "1", "-ar", "16000", "you.wav"], check=True)
         try:
-            turn = client.converse(Path("you.wav"), session_id=session)
+            turn = client.converse(Path("you.wav"), language="ha", voice="female-1", session_id=session)
         except NamuError as e:
             print("…", "Speak again, please." if e.type == "nothing_heard" else e.type)
             continue
         print("You:  ", turn["heard"])
-        print("Nadia:", turn["reply"])
-        Path("nadia.wav").write_bytes(base64.b64decode(turn["audio"]))
-        subprocess.run(["ffplay", "-autoexit", "-nodisp", "-loglevel", "error", "nadia.wav"])
+        print("Agent:", turn["reply"])
+        Path("reply.wav").write_bytes(base64.b64decode(turn["audio"]))
+        subprocess.run(["ffplay", "-autoexit", "-nodisp", "-loglevel", "error", "reply.wav"])
     ```
     Sous Windows, remplacez `Microphone` par le nom de votre périphérique, donné par `ffmpeg -list_devices true -f dshow -i dummy`.
   </Step>
@@ -59,7 +59,7 @@ import { VideoSlot } from "/snippets/video.jsx";
   </Step>
 </Steps>
 
-Chaque tour est indépendant : l’API ne se souvient pas des tours précédents. Chaque tour compte l’audio que vous avez envoyé plus la réponse de Nadia.
+Chaque tour est indépendant : l’API ne se souvient pas des tours précédents. Chaque tour compte l’audio que vous avez envoyé plus la réponse parlée. Pour une autre langue, envoyez `language` (`dje`, `ff`, `kr` ou `tmh`) et une voix de cette langue.
 
 ## Pour aller plus loin
 

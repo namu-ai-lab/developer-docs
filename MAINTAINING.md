@@ -28,7 +28,7 @@ mint validate       # the site builds
 | `tutorials/` | The video gallery and seven tutorials |
 | `resources/` | Changelog, help, responsible use, glossary |
 | `snippets/video.jsx` | `VideoSlot` (a video frame at the top of a page) and `VideoCard` (a gallery card) |
-| `snippets/voices.jsx` | The voice gallery: real recordings from namuai-lab.com, loaded only when played |
+| `snippets/voices.jsx` | The voice cards on the text-to-speech pages: each language with its numbered voices, no recordings |
 | `style.css` | The Namu look on Mintlify's Maple theme: cream paper, warm Ink, a little Kola, DM Sans |
 
 ## Connect a video
@@ -73,7 +73,12 @@ The SDK pages document the official libraries, `namu-ai` on PyPI and npm, whose 
 ## Keeping it true
 
 These pages describe the API as Namu's gateway serves it. When the API changes, update `api-reference/openapi.yaml`,
-the page that describes the change, and `resources/changelog.mdx`, in the same pull request. Do not publish a number
+the page that describes the change, and `resources/changelog.mdx`, in the same pull request.
+
+Voices are named by language and number only (`"language": "ha", "voice": "female-1"`). The table on
+`voices-and-languages.mdx` and the list in `snippets/voices.jsx` copy the gateway's voice table: change both, in English
+and French, when a voice is added. Never write a speaker's name or a voice id from before 14 December 2026 in a page,
+an example, a code comment or a file path. Do not publish a number
 (accuracy, latency) without the measurement behind it, and keep Hausa and Zarma examples for native review.
 
 Found a mistake? Open an issue or a pull request, or write to contact@namuai.org.

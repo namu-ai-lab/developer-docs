@@ -113,7 +113,7 @@ If no speech is found in the recording, the answer is `422 nothing_heard`.
 
 ## Get the translation spoken
 
-Add `include_audio` and the answer carries an `audio` field: the translation spoken, as base64 WAV (24 kHz, mono). With JSON, put it in the body; with audio, as a form field or query parameter.
+Add `include_audio` and the answer carries an `audio` field: the translation spoken, as base64 WAV (24 kHz, mono). With JSON, put it in the body; with audio, as a form field or query parameter. The translation is spoken in the target language's default voice: `female-1` in Hausa, `male-1` in French. There is no voice to choose here.
 
 ```json
 { "text": "Bonjour, comment allez-vous ?", "source": "fr", "target": "ha", "include_audio": true }

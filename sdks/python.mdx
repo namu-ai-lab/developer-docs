@@ -28,7 +28,7 @@ from namu import Namu
 client = Namu()  # reads NAMU_API_KEY
 
 # Text to speech
-audio = client.speech("Sannu da zuwa! Muna farin cikin jin muryarku.", voice="nadia", format="mp3")
+audio = client.speech("Sannu da zuwa! Muna farin cikin jin muryarku.", language="ha", voice="female-1", format="mp3")
 open("welcome.mp3", "wb").write(audio)
 
 # Speech to text
@@ -41,11 +41,12 @@ print(result["text"])
 <AccordionGroup>
   <Accordion title="Text to speech" icon="audio-lines" defaultOpen>
     ```python
-    # Zarma, with Mouhamad, as a small Opus file for mobile data
-    audio = client.speech("Fofo! Mate ni go?", voice="mouhamad", language="dje", format="opus")
+    # Zarma, male voice 2, as a small Opus file for mobile data
+    audio = client.speech("Fofo! Mate ni go?", language="dje", voice="male-2", format="opus")
     open("hello.ogg", "wb").write(audio)
     ```
     `format` is `wav` (default), `mp3` or `opus`. See [text to speech](/capabilities/text-to-speech).
+    A voice is a language and a number: `female-1` in Hausa and `female-1` in Zarma are two different voices. See [voices](/voices-and-languages).
   </Accordion>
 
   <Accordion title="Speech to text" icon="mic">
@@ -72,17 +73,18 @@ print(result["text"])
   <Accordion title="Voice agent (research)" icon="message-circle">
     ```python
     import base64
-    turn = client.converse("hello.ogg", session_id="demo-42")
+    turn = client.converse("hello.ogg", language="ha", voice="female-1", session_id="demo-42")
     print(turn["heard"], "→", turn["reply"])
     open("reply.wav", "wb").write(base64.b64decode(turn["audio"]))
     ```
-    The key needs the `converse` scope.
+    The key needs the `converse` scope. `voice` is a number in `language`.
   </Accordion>
 
   <Accordion title="Usage, voices and models" icon="gauge">
     ```python
     print(client.usage())   # {'month_audio_seconds_used': 312.4, 'month_audio_seconds_limit': 1800.0}
-    print([v["id"] for v in client.voices()])   # ['nadia', 'warm', 'fr', 'mouhamad']
+    print([v["id"] for v in client.voices() if v["language"] == "ha"])
+    # ['female-1', 'female-2', 'female-3', 'male-1', 'male-2', 'male-3', 'male-4', 'male-5']
     print([m["id"] for m in client.models()])
     ```
   </Accordion>
@@ -96,7 +98,7 @@ Every error is a `NamuError`; errors the API answered carry its stable `type`, t
 from namu import Namu, NamuError, QuotaExceededError, BadRequestError, APIConnectionError
 
 try:
-    audio = client.speech(text, voice="nadia")
+    audio = client.speech(text, language="ha", voice="female-1")
 except QuotaExceededError:
     ...  # this month's allowance is used
 except BadRequestError as e:
@@ -143,7 +145,7 @@ def speak():
     # check your own user here before spending your allowance
     text = request.json["text"]
     try:
-        audio = client.speech(text, voice="nadia", format="mp3")
+        audio = client.speech(text, language="ha", voice="female-1", format="mp3")
     except NamuError as e:
         return {"error": e.type}, e.status
     return Response(audio, mimetype="audio/mpeg")

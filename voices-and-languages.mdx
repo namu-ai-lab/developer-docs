@@ -1,61 +1,85 @@
 ---
 title: "Voices and languages"
-description: "Listen to each voice, then pick the one that fits the people who will hear it."
+description: "Choose a voice by its language and its number: 34 voices in six languages."
 icon: "audio-lines"
 ---
 
-import { VoiceGallery } from "/snippets/voices.jsx";
+`/v1/speech` and the voice agent speak with the voices below. You choose one with two fields: `language` and `voice`.
 
-`/v1/speech` speaks with one of these voices. Each recording below was made through the API. Press play to hear it: nothing downloads until you do.
+```json
+{ "text": "Sannu da zuwa!", "language": "ha", "voice": "female-1" }
+```
 
-<VoiceGallery />
+## The voices
 
-| Voice | `voice` | Languages | Notes |
-| --- | --- | --- | --- |
-| Nadia | `nadia` | Hausa | The default. Female, warm and patient. |
-| Nadia | `warm` | Hausa | Another name for `nadia`. |
-| Mouhamad | `mouhamad` | Zarma, Hausa | Male. Speaks Zarma unless you send `"language": "ha"`. |
-| French | `fr` | French | The French reference voice. |
+| `language` | Female voices | Male voices |
+| --- | --- | --- |
+| Hausa `ha` | `female-1` to `female-3` | `male-1` to `male-5` |
+| Zarma `dje` | `female-1` to `female-3` | `male-1` to `male-5` |
+| Fulfulde `ff` | `female-1`, `female-2` | `male-1` to `male-3` |
+| Kanuri `kr` | `female-1` | `male-1` to `male-4` |
+| Tamasheq `tmh` | `female-1` to `female-3` | `male-1` to `male-4` |
+| French `fr` | none | `male-1` |
+
+The default voice is `female-1` in every language, and `male-1` in French. Send the number as `voice`: `"language": "kr", "voice": "male-3"` is the third male voice in Kanuri.
+
+These are the numbers Namu's own apps show: « Féminine 1 » is `female-1`, « Masculine 2 » is `male-2`.
 
 Every voice is used with its speaker's consent. The API does not offer voice cloning, and a voice whose consent could not be confirmed was withdrawn: a request that names it gets `400 unknown_voice`, never another voice in its place.
 
-## Choosing the language
+## How to choose a voice
 
-A voice speaks its first language unless you say otherwise. To make Mouhamad speak Hausa:
+- **Send `language` and `voice`.** `language` defaults to `ha`. Without `voice`, the language's default speaks: `female-1`, or `male-1` in French.
+- **A number means something only with its language.** `female-1` in Hausa and `female-1` in Zarma are two different voices. Always send the language with the number.
+- **A number never changes meaning.** A new voice takes the next free number. If a voice is ever withdrawn, its number stays empty: it is not given to another voice, and a request that names it gets `400 unknown_voice`, never another voice in its place.
+- **A number the language does not have** returns `400 unknown_voice`, and the message lists the numbers that language has:
 
 ```json
-{ "text": "Sannu! Yaya kuke?", "voice": "mouhamad", "language": "ha" }
+{
+  "error": {
+    "type": "unknown_voice",
+    "message": "Unknown voice in Kanuri ('kr'). Try one of: female-1, male-1, male-2, male-3, male-4.",
+    "request_id": "3f2a9c1e5b7d4e8fa0c2b6d9e1f3a5c7"
+  }
+}
 ```
 
-Asking a voice for a language it does not speak returns `400 unsupported_language`, with the languages it does speak in the message.
+To hear a voice, call [`/v1/speech`](/capabilities/text-to-speech) with it: a short sentence costs a few seconds of your allowance. The API does not clone voices: it speaks only with the voices on this page.
 
 ## Languages
 
-| Language | Code | Where people speak it | Speech to text | Text to speech | Translation |
-| --- | --- | --- | :---: | :---: | :---: |
-| Hausa | `ha` | Niger, Nigeria and across West Africa | ✓ | ✓ | ✓ (with French) |
-| Zarma | `dje` | Western Niger, along the river | ✓ | ✓ | |
-| French | `fr` | Spoken across Niger and West Africa | ✓ | ✓ | ✓ (with Hausa) |
-
-<Info>
-  Fulfulde and Tamasheq are part of the Lab's research, not of the API yet. We add a language to the API when we can measure that it works.
-</Info>
+Text to speech speaks all six languages above, and the [voice agent](/capabilities/voice-agent) answers in all of them except French. Which other tasks each language has is on [Models](/models#languages-by-model).
 
 ## Get the list in code
 
 ```bash
-curl https://api.namuai-lab.com/v1/voices
+curl "https://api.namuai-lab.com/v1/voices?language=ha"
 ```
 
 ```json
 {
   "data": [
-    { "id": "nadia", "languages": ["ha"], "language": "ha", "description": "Warm and patient (female)" },
-    { "id": "warm", "languages": ["ha"], "language": "ha", "description": "Alias of nadia" },
-    { "id": "fr", "languages": ["fr"], "language": "fr", "description": "French reference voice" },
-    { "id": "mouhamad", "languages": ["dje", "ha"], "language": "dje", "description": "Male; Zarma and Hausa" }
+    { "id": "female-1", "language": "ha", "languages": ["ha"], "gender": "female", "default": true, "description": "Female voice 1 in Hausa", "emotions": ["neutral"] },
+    { "id": "female-2", "language": "ha", "languages": ["ha"], "gender": "female", "default": false, "description": "Female voice 2 in Hausa", "emotions": ["neutral"] },
+    { "id": "female-3", "language": "ha", "languages": ["ha"], "gender": "female", "default": false, "description": "Female voice 3 in Hausa", "emotions": ["neutral"] },
+    { "id": "male-1", "language": "ha", "languages": ["ha"], "gender": "male", "default": false, "description": "Male voice 1 in Hausa", "emotions": ["neutral"] },
+    { "id": "male-2", "language": "ha", "languages": ["ha"], "gender": "male", "default": false, "description": "Male voice 2 in Hausa", "emotions": ["neutral"] },
+    { "id": "male-3", "language": "ha", "languages": ["ha"], "gender": "male", "default": false, "description": "Male voice 3 in Hausa", "emotions": ["neutral"] },
+    { "id": "male-4", "language": "ha", "languages": ["ha"], "gender": "male", "default": false, "description": "Male voice 4 in Hausa", "emotions": ["neutral"] },
+    { "id": "male-5", "language": "ha", "languages": ["ha"], "gender": "male", "default": false, "description": "Male voice 5 in Hausa", "emotions": ["neutral"] }
   ]
 }
 ```
 
-No key is needed. Read it when your app starts if you show a voice picker, so a new voice appears without an update.
+Without `?language=`, the list has one entry for each language and number, 34 in all. No key is needed. Each entry has:
+
+| Field | What it is |
+| --- | --- |
+| `id` | The number. Send it as `voice`. |
+| `language` | The entry's language. Send it as `language`. `languages` names the same language as a list, for older clients. |
+| `gender` | `female` or `male`. |
+| `default` | `true` for the voice that speaks when a request names none. |
+| `description` | The voice in words, such as "Female voice 1 in Hausa". |
+| `emotions` | The emotions this voice has in this language. Today every voice has `neutral`. |
+
+A language the API does not speak returns `400 unsupported_language`. If you show a voice picker, read the list when your app starts, so a new voice appears without an update.

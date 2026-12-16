@@ -25,4 +25,5 @@ the namu MCP server (namu plugin): run `/namu:web` or `/namu:cloud`, or call `te
   conversation in a frame (platform.namuai-lab.com/[lang]/assistant). Nothing loads until it is tapped. Its knowledge
   lives in the platform repository (`src/assistant`), so a docs change that matters to it goes there too.
 - Never name what runs behind the API in a public page: no model providers or routers, no upstream models, no cloud or hosting vendors. Say what Namu does and keeps, not what it runs on (the founder, 27 Nov 2026).
+- Voices are a language and a number (`"language": "ha", "voice": "female-1"`). Never write a speaker's name or an older voice id anywhere in this repo, URLs included; never say whose voice a number is.
 - Hausa and Zarma examples are marked for native review.

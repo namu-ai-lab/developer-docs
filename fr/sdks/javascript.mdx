@@ -33,7 +33,7 @@ import { Namu } from "namu-ai";
 const namu = new Namu(); // lit NAMU_API_KEY
 
 // Synthèse vocale
-const audio = await namu.speech("Sannu da zuwa! Muna farin cikin jin muryarku.", { voice: "nadia", format: "mp3" });
+const audio = await namu.speech("Sannu da zuwa! Muna farin cikin jin muryarku.", { language: "ha", voice: "female-1", format: "mp3" });
 await writeFile("welcome.mp3", Buffer.from(audio));
 
 // Transcription
@@ -46,8 +46,9 @@ console.log(text);
 <AccordionGroup>
   <Accordion title="Synthèse vocale" icon="audio-lines" defaultOpen>
     ```typescript
-    const audio = await namu.speech("Fofo! Mate ni go?", { voice: "mouhamad", language: "dje", format: "opus" });
+    const audio = await namu.speech("Fofo! Mate ni go?", { language: "dje", voice: "male-2", format: "opus" });
     ```
+    Une voix, c’est une langue et un numéro : `female-1` en haoussa et `female-1` en zarma sont deux voix différentes. Voir les [voix](/fr/voices-and-languages).
   </Accordion>
 
   <Accordion title="Transcription" icon="mic">
@@ -68,16 +69,17 @@ console.log(text);
 
   <Accordion title="Agent vocal (recherche)" icon="message-circle">
     ```typescript
-    const turn = await namu.converse(await readFile("hello.ogg"), { sessionId: "demo-42" });
+    const turn = await namu.converse(await readFile("hello.ogg"), { language: "ha", voice: "female-1", sessionId: "demo-42" });
     console.log(turn.heard, "→", turn.reply);
     ```
-    La clé doit avoir la permission `converse`.
+    La clé doit avoir la permission `converse`. `voice` est un numéro dans la langue `language`.
   </Accordion>
 
   <Accordion title="Consommation, voix et modèles" icon="gauge">
     ```typescript
     console.log(await namu.usage());
-    console.log((await namu.voices()).map((v) => v.id)); // [ 'nadia', 'warm', 'fr', 'mouhamad' ]
+    console.log((await namu.voices()).filter((v) => v.language === "ha").map((v) => v.id));
+    // [ 'female-1', 'female-2', 'female-3', 'male-1', 'male-2', 'male-3', 'male-4', 'male-5' ]
     ```
   </Accordion>
 </AccordionGroup>
@@ -121,7 +123,7 @@ app.use(express.json());
 app.post("/speak", async (req, res) => {
   // vérifiez ici votre propre utilisateur avant de consommer votre quota
   try {
-    const audio = await namu.speech(req.body.text, { voice: "nadia", format: "mp3" });
+    const audio = await namu.speech(req.body.text, { language: "ha", voice: "female-1", format: "mp3" });
     res.type("audio/mpeg").send(Buffer.from(audio));
   } catch (err) {
     if (err instanceof NamuError) res.status(err.status).json({ error: err.type });
