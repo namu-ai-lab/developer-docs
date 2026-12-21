@@ -5,7 +5,7 @@ icon: "book-a"
 ---
 
 <ResponseField name="Allowance">
-  The audio seconds an account may use each month: 1,800 (30 minutes) during the beta. Resets on the 1st, UTC.
+  The audio seconds an account may use each month: 1,800 (30 minutes), until credit is enforced. Resets on the 1st, UTC.
 </ResponseField>
 
 <ResponseField name="Audio seconds">
@@ -20,6 +20,10 @@ icon: "book-a"
   Ready to build on with real users while quality keeps improving. Changes that could break you are announced in the changelog.
 </ResponseField>
 
+<ResponseField name="Credit">
+  What your organisation's requests spend, in US dollars, at the same prices on every plan. Shown in the console's Billing. Not enforced yet: today no request is refused for credit. See [pricing](/pricing-and-limits).
+</ResponseField>
+
 <ResponseField name="Language code">
   `ha` Hausa, `dje` Zarma, `fr` French: the ISO 639 codes the API uses.
 </ResponseField>
@@ -32,12 +36,16 @@ icon: "book-a"
   Who answers in the voice agent. `nadia` is the only one.
 </ResponseField>
 
+<ResponseField name="Plan">
+  Free, Team, Business or Enterprise. A plan sets limits and what happens to your requests, never the price per unit. See [plans](/pricing-and-limits#plans).
+</ResponseField>
+
 <ResponseField name="Quota exceeded">
   `429 quota_exceeded`: the month's allowance is used. Different from `rate_limited`, which passes after a few seconds.
 </ResponseField>
 
 <ResponseField name="Rate limit">
-  Requests per minute per key: 60 by default. Passing it returns `429 rate_limited` with `Retry-After`.
+  Requests per minute per key: 60 on Free, 120 on Team, 300 on Business and Enterprise. Passing it returns `429 rate_limited` with `Retry-After`.
 </ResponseField>
 
 <ResponseField name="Request id">

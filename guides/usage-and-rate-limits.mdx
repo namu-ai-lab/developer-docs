@@ -4,14 +4,16 @@ description: "How requests are counted, how to check where you stand, and how to
 icon: "gauge"
 ---
 
-## Two limits
+## The limits
 
 | | Limit | Resets | When reached |
 | --- | --- | --- | --- |
-| **Allowance** | 1,800 audio seconds (30 minutes) per account | The 1st of each month, UTC | `429 quota_exceeded` |
-| **Rate limit** | 60 requests per minute per key | Every minute | `429 rate_limited` with `Retry-After` |
+| **Allowance** | 1,800 audio seconds (30 minutes) per account, while credit is not enforced | The 1st of each month, UTC | `429 quota_exceeded` |
+| **Rate limit** | Per key: 60 requests a minute on Free, 120 on Team, 300 on Business and Enterprise | Every minute | `429 rate_limited` with `Retry-After` |
+| **Project spending limit** | The monthly limit a project's owner or an admin sets, if any | The 1st of each month, UTC | `402 project_limit_reached` |
+| **Credit** | Your organisation's credit, once credit is enforced (not yet) | When credit is added | `402 insufficient_credit` |
 
-The allowance is shared by all the keys of an account; the rate limit applies to each key. [What each request counts](/pricing-and-limits#what-counts).
+The allowance is shared by all the keys of an account; the rate limit applies to each key. [What each request counts](/pricing-and-limits#what-counts), and [prices and plans](/pricing-and-limits).
 
 ## Check your usage
 
@@ -54,4 +56,4 @@ In the [console](https://platform.namuai-lab.com/account/usage), or from code:
 | `X-Audio-Seconds` | `/v1/speech` audio responses | Length of the audio returned |
 | `Retry-After` | `429 rate_limited` | Seconds to wait before trying again |
 
-Need more for a pilot or a launch? [Write to us](/resources/support) with what you are building and the volume you expect.
+Need more for a pilot or a launch? Ask for more credit from **Billing** in the console, or for an organisation on the Team, Business or Enterprise plan ([plans](/pricing-and-limits#plans)).
