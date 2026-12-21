@@ -26,6 +26,7 @@ Quand une requête échoue, l’API répond avec un statut HTTP et ce corps :
 | --- | --- | --- |
 | `400` | La requête n’est pas utilisable telle qu’elle a été envoyée | Non : corrigez la requête |
 | `401` | Pas de clé, une clé qui n’est pas une clé Namu, ou une clé révoquée | Non : corrigez la clé |
+| `402` | Le plafond de dépenses du projet est atteint, ou (une fois le crédit appliqué) votre crédit ne couvre pas la requête | Non : relevez le plafond ou ajoutez du crédit |
 | `403` | La clé n’a pas le droit de faire cela, ou le compte est en pause | Non |
 | `404` / `405` | Ce point d’accès n’existe pas, ou la méthode n’est pas la bonne | Non |
 | `413` | Trop grand : fichier, durée de l’audio ou texte | Non : réduisez la taille |
@@ -34,7 +35,7 @@ Quand une requête échoue, l’API répond avec un statut HTTP et ce corps :
 | `429` | Limite de débit ou quota mensuel atteint | `rate_limited` : oui, après `Retry-After`. `quota_exceeded` : non |
 | `500`, `502`, `503`, `504` | Un problème de notre côté | Oui, après une pause |
 
-Une requête qui échoue ne compte pas dans votre quota.
+Une requête qui échoue ne coûte rien et ne compte pas dans votre quota.
 
 ## Tous les codes
 
@@ -60,6 +61,12 @@ Une requête qui échoue ne compte pas dans votre quota.
     | `key_revoked` | La clé a été révoquée dans la console. |
     | `insufficient_scope` | La clé n’a pas la permission de ce point d’accès. Voir les [permissions](/fr/guides/api-keys#permissions). |
     | `account_paused` | Le compte est en pause. Écrivez à contact@namuai.org. |
+  </Accordion>
+  <Accordion title="402 · les dépenses" icon="wallet">
+    | `type` | Quand |
+    | --- | --- |
+    | `project_limit_reached` | La requête ferait dépasser au projet le plafond de dépenses mensuel fixé par son propriétaire ou un administrateur. Relevez le plafond dans les paramètres du projet, ou attendez le mois suivant (UTC). |
+    | `insufficient_credit` | Le crédit de votre organisation ne couvre pas la requête. Seulement une fois le crédit appliqué, ce qui [n’est pas encore le cas](/fr/pricing-and-limits#en-attendant-le-crédit). |
   </Accordion>
   <Accordion title="413, 415, 422 · le contenu" icon="file-music">
     | `type` | Quand |

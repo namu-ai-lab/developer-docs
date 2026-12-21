@@ -16,12 +16,20 @@ icon: "book-a"
   `ha` haoussa, `dje` zarma, `fr` français : les codes ISO 639 qu’utilise l’API.
 </ResponseField>
 
+<ResponseField name="Crédit">
+  Ce que dépensent les requêtes de votre organisation, en dollars américains, au même prix quelle que soit l’offre. Visible dans « Facturation », dans la console. Pas encore appliqué : aujourd’hui, aucune requête n’est refusée faute de crédit. Voir [les tarifs](/fr/pricing-and-limits).
+</ResponseField>
+
 <ResponseField name="Identifiant de requête">
   Un identifiant unique pour chaque réponse, dans `X-Request-Id` et dans le corps des erreurs. Envoyez-le-nous quand quelque chose ne va pas.
 </ResponseField>
 
 <ResponseField name="Limite de débit">
-  Requêtes par minute et par clé : 60 par défaut. La dépasser renvoie `429 rate_limited` avec `Retry-After`.
+  Requêtes par minute et par clé : 60 avec Gratuit, 120 avec Équipe, 300 avec Business et Entreprise. La dépasser renvoie `429 rate_limited` avec `Retry-After`.
+</ResponseField>
+
+<ResponseField name="Offre">
+  Gratuit, Équipe, Business ou Entreprise. Une offre fixe des limites et ce que deviennent vos requêtes, jamais le prix à l’unité. Voir [les offres](/fr/pricing-and-limits#les-offres).
 </ResponseField>
 
 <ResponseField name="Opus">
@@ -37,7 +45,7 @@ icon: "book-a"
 </ResponseField>
 
 <ResponseField name="Quota">
-  Les secondes d’audio qu’un compte peut utiliser chaque mois : 1 800 (30 minutes) pendant la bêta. Remis à zéro le 1er de chaque mois, en UTC.
+  Les secondes d’audio qu’un compte peut utiliser chaque mois : 1 800 (30 minutes), tant que le crédit n’est pas appliqué. Remis à zéro le 1er de chaque mois, en UTC.
 </ResponseField>
 
 <ResponseField name="Quota épuisé">

@@ -4,14 +4,16 @@ description: "Comment les requêtes sont comptées, comment savoir où vous en �
 icon: "gauge"
 ---
 
-## Deux limites
+## Les limites
 
 | | Limite | Remise à zéro | Une fois atteinte |
 | --- | --- | --- | --- |
-| **Quota** | 1 800 secondes d’audio (30 minutes) par compte | Le 1er de chaque mois, UTC | `429 quota_exceeded` |
-| **Limite de débit** | 60 requêtes par minute et par clé | Chaque minute | `429 rate_limited` avec `Retry-After` |
+| **Quota** | 1 800 secondes d’audio (30 minutes) par compte, tant que le crédit n’est pas appliqué | Le 1er de chaque mois, UTC | `429 quota_exceeded` |
+| **Limite de débit** | Par clé : 60 requêtes par minute avec Gratuit, 120 avec Équipe, 300 avec Business et Entreprise | Chaque minute | `429 rate_limited` avec `Retry-After` |
+| **Plafond de dépenses du projet** | Le plafond mensuel fixé par le propriétaire du projet ou un administrateur, s’il y en a un | Le 1er de chaque mois, UTC | `402 project_limit_reached` |
+| **Crédit** | Le crédit de votre organisation, une fois le crédit appliqué (pas encore) | Quand du crédit est ajouté | `402 insufficient_credit` |
 
-Le quota est partagé par toutes les clés d’un compte ; la limite de débit s’applique à chaque clé. [Ce que compte chaque requête](/fr/pricing-and-limits#ce-qui-est-compté).
+Le quota est partagé par toutes les clés d’un compte ; la limite de débit s’applique à chaque clé. [Ce que compte chaque requête](/fr/pricing-and-limits#ce-qui-est-compté), et [les tarifs et les offres](/fr/pricing-and-limits).
 
 ## Vérifier votre consommation
 
@@ -54,4 +56,4 @@ Dans la [console](https://platform.namuai-lab.com/fr/account/usage), ou depuis v
 | `X-Audio-Seconds` | les réponses audio de `/v1/speech` | La durée de l’audio renvoyé |
 | `Retry-After` | `429 rate_limited` | Le nombre de secondes à attendre avant de réessayer |
 
-Besoin de plus pour un projet pilote ou un lancement ? [Écrivez-nous](/fr/resources/support) en décrivant ce que vous construisez et le volume que vous prévoyez.
+Besoin de plus pour un projet pilote ou un lancement ? Demandez du crédit depuis « Facturation » dans la console, ou une organisation avec l’offre Équipe, Business ou Entreprise ([les offres](/fr/pricing-and-limits#les-offres)).

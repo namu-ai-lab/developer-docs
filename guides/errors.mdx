@@ -26,6 +26,7 @@ When a request fails, the API answers with an HTTP status and this body:
 | --- | --- | --- |
 | `400` | The request is not usable as sent | No: fix the request |
 | `401` | No key, not a Namu key, or a revoked key | No: fix the key |
+| `402` | The project's spending limit is reached, or (once credit is enforced) your credit cannot cover the request | No: raise the limit or add credit |
 | `403` | The key may not do this, or the account is paused | No |
 | `404` / `405` | No such endpoint, or wrong method | No |
 | `413` | Too large: file, audio length or text | No: make it smaller |
@@ -34,7 +35,7 @@ When a request fails, the API answers with an HTTP status and this body:
 | `429` | Rate limit or monthly allowance reached | `rate_limited`: yes, after `Retry-After`. `quota_exceeded`: no |
 | `500`, `502`, `503`, `504` | Something failed on our side | Yes, with a pause |
 
-A request that fails counts nothing against your allowance.
+A request that fails costs nothing and counts nothing against your allowance.
 
 ## Every code
 
@@ -60,6 +61,12 @@ A request that fails counts nothing against your allowance.
     | `key_revoked` | The key was revoked in the console. |
     | `insufficient_scope` | The key lacks this endpoint's scope. See [scopes](/guides/api-keys#scopes). |
     | `account_paused` | The account is paused. Write to contact@namuai.org. |
+  </Accordion>
+  <Accordion title="402 · spending" icon="wallet">
+    | `type` | When |
+    | --- | --- |
+    | `project_limit_reached` | The request would take the project past the monthly spending limit its owner or an admin set. Raise the limit in the project's settings, or wait for the next month (UTC). |
+    | `insufficient_credit` | Your organisation's credit cannot cover the request. Only once credit is enforced, which is [not yet the case](/pricing-and-limits#until-credit-counts). |
   </Accordion>
   <Accordion title="413, 415, 422 · the content" icon="file-music">
     | `type` | When |
