@@ -21,20 +21,20 @@ La console montre le coût de chaque requête dans « Journaux », et votre 
 
 ## Les offres
 
-Une offre fixe à qui elle s’adresse, ses limites et ce que deviennent vos requêtes. Les prix ci-dessus sont les mêmes pour les quatre.
+Une offre fixe à qui elle s’adresse, ses limites et ce que deviennent vos requêtes. Le prix mensuel est celui des applications de Namu. L’API se paie à part, à l’usage, aux prix ci-dessus, les mêmes pour les quatre offres.
 
-| | Gratuit | Équipe | Business | Entreprise |
+| | Gratuit | Pro | Équipe | Entreprise |
 | --- | --- | --- | --- | --- |
-| Pour qui | Une personne qui découvre Namu ou construit un prototype | Une startup, une agence ou une petite ONG qui construit un produit | Une entreprise ou une ONG qui fait tourner un service avec Namu | Agences de l’ONU, États, opérateurs télécoms, banques |
-| Prix | 0 $ | À partir de 50 $ par mois | [Nous contacter](/fr/resources/support) | [Nous contacter](/fr/resources/support) |
-| Crédit | Du crédit offert pour commencer ([voir plus bas](#crédit-offert)) | Ce que vous payez chaque mois, entièrement consacré à vos requêtes | Fixé dans votre contrat | Fixé dans votre contrat |
-| Projets et personnes | 3 projets, jusqu’à 3 personnes invitées dans chacun | 10 projets, 20 personnes, avec des rôles | Fixés avec vous | Fixés avec vous |
+| Pour qui | Pour découvrir Namu | Une personne | 5 personnes ou plus | Les grandes organisations : agences de l’ONU, États, opérateurs télécoms, banques |
+| Prix des applications | 0 FCFA | 5 000 FCFA par mois | 6 000 FCFA par personne et par mois | [Nous contacter](/fr/resources/support) |
+| Crédit API | Du crédit offert pour commencer ([voir plus bas](#crédit-offert)) | Celui que vous achetez | Celui que vous achetez | Fixé dans votre contrat |
+| Projets et personnes | 3 projets, jusqu’à 3 invités dans chacun | 10 projets, jusqu’à 5 invités dans chacun | 50 projets, avec des rôles | Fixés avec vous |
 | Requêtes par minute et par clé | 60 | 120 | 300 | 300, ou une capacité qui vous est propre |
-| Vos requêtes | Gardées jusqu’à ce que vous les supprimiez ; elles peuvent servir à améliorer les modèles de Namu | Gardées 30 jours, pour vous seul ; jamais utilisées pour entraîner des modèles | Gardées 30 jours pour vous seul, ou pas gardées du tout ; jamais utilisées pour entraîner des modèles | Comme pour Business |
-| Accompagnement | Cette documentation et l’assistant Namu | Par e-mail | Un accompagnement dédié | Un accompagnement dédié, avec un interlocuteur attitré |
-| En plus | | Factures en USD ou en FCFA | | Des voix sur mesure, avec l’accord des personnes enregistrées ; des modèles adaptés à votre domaine ; une nouvelle langue ; une version qui fonctionne sans internet |
+| Vos requêtes | Gardées jusqu’à ce que vous les supprimiez ; elles peuvent servir à améliorer les modèles de Namu | Gardées 30 jours, pour vous seul ; jamais utilisées pour entraîner des modèles | Gardées 30 jours pour vous seul, ou pas gardées du tout ; jamais utilisées pour entraîner des modèles | Comme pour Équipe |
+| Assistance | Cette documentation et l’assistant Namu | L’équipe Namu | L’équipe Namu | Une assistance prioritaire et un responsable de compte dédié |
+| En plus | | Factures en FCFA ou en USD | Questionnaires vocaux, facture unique pour l’équipe | Des voix sur mesure, avec l’accord des personnes enregistrées ; des modèles adaptés à votre domaine ; une nouvelle langue ; une version qui fonctionne sans internet |
 
-Chaque compte commence avec l’offre **Gratuit** : inscrivez-vous et [créez une clé](https://platform.namuai-lab.com/fr/account/keys). **Équipe**, **Business** et **Entreprise** sont des organisations, et c’est Namu qui les crée : demandez-en une depuis la console, avec « Demander une organisation », et Namu la met en place avec son offre.
+Chaque compte commence avec l’offre **Gratuit** : inscrivez-vous et [créez une clé](https://platform.namuai-lab.com/fr/account/keys). Pour **Pro**, choisissez « Passer à Pro » dans « Facturation », dans la console : Namu change l’offre de votre espace et vous répond par e-mail. **Équipe** et **Entreprise** sont des organisations, et c’est Namu qui les crée : demandez-en une depuis la console, avec « Demander une organisation », et Namu la met en place avec son offre.
 
 ## Crédit offert
 
@@ -50,7 +50,7 @@ Le propriétaire d’un projet, ou un administrateur, peut lui donner un plafond
 
 Le crédit n’est pas encore appliqué : aujourd’hui, aucune requête n’est refusée faute de crédit. Chaque requête a déjà un prix, et la console montre ce qu’elle coûte, mais ce qui peut arrêter une requête aujourd’hui, c’est le quota mensuel :
 
-- Chaque compte reçoit **1 800 secondes (30 minutes) d’audio par mois**. Le compteur repart à zéro le premier jour de chaque mois (UTC).
+- Chaque compte reçoit **1 800 secondes (30 minutes) d’audio par mois**, et davantage avec Pro et Équipe. Le compteur repart à zéro le premier jour de chaque mois (UTC).
 - Quand le quota du mois est épuisé, les requêtes renvoient `429 quota_exceeded` jusqu’au mois suivant.
 
 Avant que le crédit ne compte, Namu préviendra chaque compte qui utilise l’API. À partir de là, le quota ne s’applique plus, et une requête que votre crédit ne couvre pas renvoie `402 insufficient_credit`.
@@ -83,7 +83,7 @@ Voyez où vous en êtes dans la [console](https://platform.namuai-lab.com/fr/acc
 | Taille du fichier audio | 25 Mo | `413 payload_too_large` |
 | Durée de l’audio | 300 secondes (5 minutes) | `413 audio_too_long` |
 | Longueur du texte | 2 000 caractères | `413 text_too_long` |
-| Requêtes par clé | 60 par minute avec Gratuit, 120 avec Équipe, 300 avec Business et Entreprise | `429 rate_limited`, avec `Retry-After` |
+| Requêtes par clé | 60 par minute avec Gratuit, 120 avec Pro, 300 avec Équipe et Entreprise | `429 rate_limited`, avec `Retry-After` |
 | Clés actives par compte | 10 | affichée dans la console |
 
 Chaque requête compte dans la limite par minute, y compris une requête refusée pour un corps invalide. Pour des enregistrements plus longs, coupez-les en morceaux de moins de cinq minutes ([comment faire](/fr/guides/audio-formats#enregistrements-longs)).

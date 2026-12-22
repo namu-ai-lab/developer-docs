@@ -21,20 +21,20 @@ The console shows the cost of each request in **Logs**, and your credit and spen
 
 ## Plans
 
-A plan sets who it is for, its limits and what happens to your requests. The prices above are the same on all four.
+A plan sets who it is for, its limits and what happens to your requests. The monthly price is for Namu's apps. The API is paid apart, by use, at the prices above, the same on all four plans.
 
-| | Free | Team | Business | Enterprise |
+| | Free | Pro | Team | Enterprise |
 | --- | --- | --- | --- | --- |
-| For | One person trying Namu or building a prototype | A startup, an agency or a small NGO building a product | A company or an NGO running a service on Namu | UN agencies, governments, telecoms, banks |
-| Price | $0 | From $50 a month | [Contact us](/resources/support) | [Contact us](/resources/support) |
-| Credit | Free credit to start ([below](#free-credit)) | What you pay each month, all of it for your requests | Set in your contract | Set in your contract |
-| Projects and people | 3 projects, up to 3 people invited to each | 10 projects, 20 people, with roles | Set with you | Set with you |
+| For | Trying Namu | One person | 5 people or more | Large organisations: UN agencies, governments, telecoms, banks |
+| Price of the apps | 0 FCFA | 5,000 FCFA a month | 6,000 FCFA a person a month | [Contact us](/resources/support) |
+| API credit | Free credit to start ([below](#free-credit)) | What you buy | What you buy | Set in your contract |
+| Projects and people | 3 projects, up to 3 guests in each | 10 projects, up to 5 guests in each | 50 projects, with member roles | Set with you |
 | Requests a minute, per key | 60 | 120 | 300 | 300, or capacity of its own |
-| Your requests | Kept until you delete them; may be used to improve Namu's models | Kept 30 days, for you only; never used for training | Kept 30 days for you only, or not kept at all; never used for training | As on Business |
-| Support | These docs and the Namu assistant | By email | Dedicated support | Dedicated support, with a named contact |
-| Also | | Invoices in USD or FCFA | | Custom voices from speakers who agree, models tuned to your field, a new language, a version that runs without internet |
+| Your requests | Kept until you delete them; may be used to improve Namu's models | Kept 30 days, for you only; never used for training | Kept 30 days for you only, or not kept at all; never used for training | As on Team |
+| Support | These docs and the Namu assistant | The Namu team | The Namu team | Priority support and a dedicated account manager |
+| Also | | Invoices in FCFA or USD | Voice questionnaires, one invoice for the team | Custom voices from speakers who agree, models tuned to your field, a new language, a version that runs without internet |
 
-**Free** is where every account starts: sign up and [create a key](https://platform.namuai-lab.com/account/keys). **Team**, **Business** and **Enterprise** are organisations, and Namu creates them: ask for one from the console, and Namu sets it up on its plan.
+**Free** is where every account starts: sign up and [create a key](https://platform.namuai-lab.com/account/keys). For **Pro**, choose **Upgrade to Pro** in the console's **Billing**: Namu moves your space and answers by email. **Team** and **Enterprise** are organisations, and Namu creates them: ask for one from the console, and Namu sets it up on its plan.
 
 ## Free credit
 
@@ -50,7 +50,7 @@ A project's owner or an admin can give it a monthly spending limit. A request th
 
 Credit is not enforced yet: no request is refused for lack of credit today. Every request is already priced, so the console shows what it costs, but what can stop a request today is the monthly allowance:
 
-- Every account gets **1,800 seconds (30 minutes) of audio a month**. The count starts again on the first day of each month (UTC).
+- Every account gets **1,800 seconds (30 minutes) of audio a month**, and more on Pro and Team. The count starts again on the first day of each month (UTC).
 - When the month's allowance is used, requests return `429 quota_exceeded` until the next month.
 
 Before credit starts to count, Namu will tell every account that uses the API. From then on the allowance no longer applies, and a request your credit cannot cover returns `402 insufficient_credit`.
@@ -83,7 +83,7 @@ See where you stand in the [console](https://platform.namuai-lab.com/account/usa
 | Audio file size | 25 MB | `413 payload_too_large` |
 | Audio length | 300 seconds (5 minutes) | `413 audio_too_long` |
 | Text length | 2,000 characters | `413 text_too_long` |
-| Requests per key | 60 a minute on Free, 120 on Team, 300 on Business and Enterprise | `429 rate_limited`, with `Retry-After` |
+| Requests per key | 60 a minute on Free, 120 on Pro, 300 on Team and Enterprise | `429 rate_limited`, with `Retry-After` |
 | Active keys per account | 10 | shown in the console |
 
 Every request counts toward the per-minute limit, including one that is refused for a bad body. For longer recordings, cut them into pieces under five minutes ([how](/guides/audio-formats#long-recordings)).
