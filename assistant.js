@@ -33,7 +33,8 @@
     ".nmas-panel{position:fixed;z-index:60;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));width:400px;height:min(700px,calc(100vh - 40px));height:min(700px,calc(100dvh - 40px));border:1px solid rgba(28,20,16,.09);border-radius:28px;background:#FFFAF1;overflow:hidden;box-shadow:0 28px 70px rgba(28,20,16,.24),0 2px 8px rgba(28,20,16,.08)}",
     ".nmas-panel iframe{display:block;width:100%;height:100%;border:0;background:transparent}",
     ".nmas-wait{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:#7A6352;font-size:15px}",
-    "@media (max-width:640px){.nmas-panel{inset:0;width:auto;height:100vh;height:100dvh;border:0;border-radius:0}.nmas-launch{height:48px;font-size:14.5px}}",
+    // a phone: only the mark, a round button that covers little of the page; the words stay for screen readers
+    "@media (max-width:640px){.nmas-panel{inset:0;width:auto;height:100vh;height:100dvh;border:0;border-radius:0}.nmas-launch{width:56px;height:56px;padding:0;justify-content:center;gap:0;border-radius:50%}.nmas-mark{width:42px;height:42px}.nmas-mark svg{width:19px;height:19px}.nmas-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}",
     "@media (max-width:680px){body:has(.namu-ck) .nmas-launch{display:none}}",
     "@media print{.nmas-launch,.nmas-panel{display:none}}",
   ].join("\n");
@@ -76,7 +77,10 @@
     launch.className = "nmas-launch";
     launch.setAttribute("aria-haspopup", "dialog");
     launch.innerHTML = '<span class="nmas-mark">' + WAVE + "</span>";
-    launch.appendChild(document.createTextNode(copy().launcher));
+    var label = document.createElement("span");
+    label.className = "nmas-label";
+    label.textContent = copy().launcher;
+    launch.appendChild(label);
     launch.addEventListener("click", open);
     document.body.appendChild(launch);
   }
