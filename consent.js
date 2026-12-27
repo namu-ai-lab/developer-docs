@@ -1,11 +1,11 @@
-/* Google Analytics on the developer docs, with the same cookie choice as namuai-lab.com and contribuer (the founder,
+/* Measurement on the developer docs, with the same cookie choice as namuai-lab.com and contribuer (the founder,
    29 Nov 2026). Mintlify runs every .js file in this folder on every page, once per visit (its docs: Custom scripts).
-   - One Google Analytics stream for every Namu site (namuai-lab.com and its subdomains), in Consent Mode v2: cookieless
+   - One measurement stream for every Namu site (namuai-lab.com and its subdomains), in consent mode: cookieless
      until the visitor accepts; no advertising storage, signals or personalisation. Page views carry the path only.
-   - The card asks once and names no tool (the founder, 29 Nov 2026: say what it helps build; the privacy policy names
-     them); refusing is as easy as accepting. Visiting any page with #cookies opens it again.
+   - The card asks once and names no tool (the founder, 29 Nov 2026: say what it helps build); refusing is as easy
+     as accepting. Visiting any page with #cookies opens it again.
    - ?analytics=off stops all measuring in this browser, ?analytics=on resumes.
-   No heatmaps here: Clarity runs on the Lab's site and contribuer only. */
+   No page recordings here. */
 (function () {
   var GA_ID = "G-QS2P1ZSHP5";
   var KEY = "namu-consent", OFF = "namu-analytics-off";
