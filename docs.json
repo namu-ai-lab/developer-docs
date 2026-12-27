@@ -39,7 +39,7 @@
     }
   },
   "banner": {
-    "content": "The Namu API is in beta: every account gets **30 free minutes of audio a month**. [Get a key →](https://platform.namuai-lab.com/account/keys)",
+    "content": "The Namu API is in beta. New plans and prices from **1 January 2027**. [See pricing →](/pricing-and-limits)",
     "dismissible": true
   },
   "navbar": {
@@ -285,7 +285,7 @@
       {
         "language": "fr",
         "banner": {
-          "content": "L’API Namu est en bêta : chaque compte reçoit **30 minutes d’audio gratuites par mois**. [Obtenir une clé →](https://platform.namuai-lab.com/fr/account/keys)",
+          "content": "L’API Namu est en bêta. Nouvelles offres et nouveaux tarifs à partir du **1er janvier 2027**. [Voir les tarifs →](/fr/pricing-and-limits)",
           "dismissible": true
         },
         "navbar": {

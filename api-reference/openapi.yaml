@@ -69,6 +69,7 @@ paths:
               schema: { $ref: "#/components/schemas/SpeechJson" }
         "400": { $ref: "#/components/responses/BadRequest" }
         "401": { $ref: "#/components/responses/Unauthorized" }
+        "402": { $ref: "#/components/responses/PaymentRequired" }
         "403": { $ref: "#/components/responses/Forbidden" }
         "413": { $ref: "#/components/responses/TooLarge" }
         "429": { $ref: "#/components/responses/TooManyRequests" }
@@ -116,6 +117,7 @@ paths:
               example: { model: speech-recognition, text: "sannu da zuwa", language: ha, audio_seconds: 2.0 }
         "400": { $ref: "#/components/responses/BadRequest" }
         "401": { $ref: "#/components/responses/Unauthorized" }
+        "402": { $ref: "#/components/responses/PaymentRequired" }
         "403": { $ref: "#/components/responses/Forbidden" }
         "413": { $ref: "#/components/responses/TooLarge" }
         "415": { $ref: "#/components/responses/UnsupportedAudio" }
@@ -181,6 +183,7 @@ paths:
                 audio: null
         "400": { $ref: "#/components/responses/BadRequest" }
         "401": { $ref: "#/components/responses/Unauthorized" }
+        "402": { $ref: "#/components/responses/PaymentRequired" }
         "403": { $ref: "#/components/responses/Forbidden" }
         "413": { $ref: "#/components/responses/TooLarge" }
         "415": { $ref: "#/components/responses/UnsupportedAudio" }
@@ -225,6 +228,7 @@ paths:
               schema: { $ref: "#/components/schemas/ConverseTurn" }
         "400": { $ref: "#/components/responses/BadRequest" }
         "401": { $ref: "#/components/responses/Unauthorized" }
+        "402": { $ref: "#/components/responses/PaymentRequired" }
         "403": { $ref: "#/components/responses/Forbidden" }
         "413": { $ref: "#/components/responses/TooLarge" }
         "415": { $ref: "#/components/responses/UnsupportedAudio" }
@@ -465,6 +469,11 @@ components:
           example: { error: { type: missing_api_key, message: "Send your key as 'Authorization: Bearer namu_sk_...'.", request_id: 3f2a9c1e5b7d4e8fa0c2b6d9e1f3a5c7 } }
     Forbidden:
       description: "`insufficient_scope` (the key may not call this endpoint) or `account_paused`."
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    PaymentRequired:
+      description: "`project_limit_reached`: the request would take the project past its monthly spending limit. `insufficient_credit`: the organisation's credit cannot cover the request, once credit is enforced (not yet)."
       content:
         application/json:
           schema: { $ref: "#/components/schemas/Error" }

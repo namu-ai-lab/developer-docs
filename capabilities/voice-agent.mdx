@@ -22,7 +22,7 @@ import { VideoSlot } from "/snippets/video.jsx";
 - **Persona:** `nadia`
 - **Counts:** the audio you send plus the spoken reply
 
-Namu keeps no conversation, only metadata about each call (duration, status, timing).
+Each call is in your console's Logs: what you sent, the reply, and the call's duration, status and timing.
 
 ## Turn on the scope
 
@@ -101,7 +101,7 @@ New keys do not include the `converse` scope. When you create a key in the [cons
 
 ## What it does not do yet
 
-- **No memory between turns.** Each request stands alone; the API does not keep the conversation.
+- **No memory between turns.** Each request stands alone; the API does not remember earlier turns.
 - **No streaming.** The reply arrives once it is ready, as a whole file.
 - **Hausa only.**
 
