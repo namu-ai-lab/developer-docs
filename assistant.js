@@ -1,5 +1,5 @@
 /* « Namu », the assistant, on the developer docs: a bubble bottom right that opens Namu's assistant in a frame from the
-   platform (platform.namuai-lab.com/[lang]/assistant, which only these docs and namu.ne may frame). It
+   platform (platform.namu.ne/[lang]/assistant, which only these docs and namu.ne may frame). It
    answers from Namu's public pages, gives the steps and opens the right page: a docs page, a console page, the API
    keys. Mintlify runs every .js file in this folder on every page (its docs: Custom scripts).
    Nothing loads until the bubble is tapped, so the pages stay as light as they were. Links in its answers open in this
@@ -9,7 +9,7 @@
   if (window.__namuAssistant) return;
   window.__namuAssistant = true;
 
-  var PLATFORM = "https://platform.namuai-lab.com";
+  var PLATFORM = "https://platform.namu.ne";
   var STORE = "namu-assistant-dock";
   var fr = function () { return /^\/fr(\/|$)/.test(window.location.pathname); };
   var copy = function () {

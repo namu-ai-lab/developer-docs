@@ -52,7 +52,7 @@
     "primary": {
       "type": "button",
       "label": "API dashboard",
-      "href": "https://platform.namuai-lab.com/account"
+      "href": "https://platform.namu.ne/account"
     }
   },
   "contextual": {
@@ -298,7 +298,7 @@
           "primary": {
             "type": "button",
             "label": "Console de l’API",
-            "href": "https://platform.namuai-lab.com/fr/account"
+            "href": "https://platform.namu.ne/fr/account"
           }
         },
         "tabs": [
