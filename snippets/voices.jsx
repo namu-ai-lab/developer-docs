@@ -4,7 +4,7 @@
   (preload="none"): a page of voices costs nothing on a weak connection until it is used.
 */
 
-const SITE = "https://www.namuai-lab.com";
+const SITE = "https://namu.ne";
 
 export const VOICES = [
   {
