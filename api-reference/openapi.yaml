@@ -8,7 +8,7 @@ info:
   contact:
     name: Namu AI Lab
     email: contact@namuai.org
-    url: https://www.namuai-lab.com
+    url: https://namu.ne
 servers:
   - url: https://api.namuai-lab.com
     description: Production

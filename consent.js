@@ -1,6 +1,6 @@
-/* Google Analytics on the developer docs, with the same cookie choice as namuai-lab.com and contribuer (the founder,
+/* Google Analytics on the developer docs, with the same cookie choice as namu.ne and contribuer (the founder,
    29 Nov 2026). Mintlify runs every .js file in this folder on every page, once per visit (its docs: Custom scripts).
-   - One Google Analytics stream for every Namu site (namuai-lab.com and its subdomains), in Consent Mode v2: cookieless
+   - One Google Analytics stream for every Namu site (namu.ne, and namuai-lab.com with its subdomains), in Consent Mode v2: cookieless
      until the visitor accepts; no advertising storage, signals or personalisation. Page views carry the path only.
    - The card asks once and names no tool (the founder, 29 Nov 2026: say what it helps build; the privacy policy names
      them); refusing is as easy as accepting. Visiting any page with #cookies opens it again.
@@ -22,8 +22,8 @@
 
   var fr = /^\/fr(\/|$)/.test(window.location.pathname);
   var copy = fr
-    ? { text: "En acceptant les cookies de mesure, vous nous aidez à construire Namu et à rendre cette documentation plus utile pour vous. Nous voyons comment les pages sont utilisées, rien de ce que vous tapez.", more: "En savoir plus", href: "https://www.namuai-lab.com/fr/privacy#cookies", refuse: "Refuser", accept: "Accepter" }
-    : { text: "By accepting measurement cookies, you help us build Namu and make these docs better for you. We see how the pages are used, nothing you type.", more: "Learn more", href: "https://www.namuai-lab.com/privacy#cookies", refuse: "Refuse", accept: "Accept" };
+    ? { text: "En acceptant les cookies de mesure, vous nous aidez à construire Namu et à rendre cette documentation plus utile pour vous. Nous voyons comment les pages sont utilisées, rien de ce que vous tapez.", more: "En savoir plus", href: "https://namu.ne/fr/privacy#cookies", refuse: "Refuser", accept: "Accepter" }
+    : { text: "By accepting measurement cookies, you help us build Namu and make these docs better for you. We see how the pages are used, nothing you type.", more: "Learn more", href: "https://namu.ne/privacy#cookies", refuse: "Refuse", accept: "Accept" };
 
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { window.dataLayer.push(arguments); };

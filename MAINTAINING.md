@@ -28,7 +28,7 @@ mint validate       # the site builds
 | `tutorials/` | The video gallery and seven tutorials |
 | `resources/` | Changelog, help, responsible use, glossary |
 | `snippets/video.jsx` | `VideoSlot` (a video frame at the top of a page) and `VideoCard` (a gallery card) |
-| `snippets/voices.jsx` | The voice gallery: real recordings from namuai-lab.com, loaded only when played |
+| `snippets/voices.jsx` | The voice gallery: real recordings from namu.ne, loaded only when played |
 | `style.css` | The Namu look on Mintlify's Maple theme: cream paper, warm Ink, a little Kola, DM Sans |
 
 ## Connect a video
